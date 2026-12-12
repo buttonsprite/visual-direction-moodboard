@@ -1,12 +1,20 @@
 # Visual Direction Moodboard
 
-[中文](README.zh-CN.md) · [Try the mobile UI](https://buttonsprite.github.io/visual-direction-moodboard/work.html?lang=en#ui) · [Browse the pitch deck](https://buttonsprite.github.io/visual-direction-moodboard/work.html?lang=en#ppt) · [Get the Skill](#install)
+**[Make a moodboard in your browser ↗](https://buttonsprite.github.io/visual-direction-moodboard/feel/?lang=en)** · [中文](README.zh-CN.md) · [Install the Skill](#install) · [Offline examples](https://github.com/buttonsprite/visual-direction-moodboard/releases/download/v0.4.0/visual-direction-moodboard-examples-v0.4.0.zip)
 
-**“I like how nobody in the boat seems to be in a hurry.” What would that mean for a walking app?**
+The first reference for your festival pitch might be a skateboard suspended in midair.
 
-In Halfday it means one walk and one main action on the first screen. The pitch keeps the warm paper and deep teal, with one idea per slide. The type changes when the screen moves across the room.
+[![A runner, an airborne skateboard, a red dance floor and a pop art slide study, grouped by feeling](docs/feel-en.jpg)](https://buttonsprite.github.io/visual-direction-moodboard/feel/?lang=en)
 
-[![Halfday mobile UI and pitch deck with the same Manet painting and different type scales](docs/work-en.jpg)](https://buttonsprite.github.io/visual-direction-moodboard/work.html?lang=en#ui)
+1. **Pick a feeling.** Explore photos, architecture and paintings. Mix in slides, games or app screens. Open **More references** to visit the original projects.
+2. **Save the detail that caught your eye.** Tap **+** and leave a note in **My board**. “I love the split second when the shoes and the board are still apart.”
+3. **Share your picks.** [Open a sample board](https://buttonsprite.github.io/visual-direction-moodboard/feel/?lang=en#board=0:sport-0,0:gigs-2,1:sea-0). A share link carries only the images and mood labels. To include notes, print to PDF or copy the text and sources into your AI chat.
+
+Explore 10 feelings and 55 curated images without signing in. Picks and notes stay in your browser. To find new material, use **Write a brief** and take it to an agent with web and image access. The demo makes no model calls. [Image credits and terms](docs/feel/credits.md)
+
+## After choosing
+
+You can stop at the board. For a project that needs a consistent visual language, [compare six directions for the same brief](https://buttonsprite.github.io/visual-direction-moodboard/styles.html?lang=en), then explore the guides below. Or [pick a summer from nine paintings](https://buttonsprite.github.io/visual-direction-moodboard/?lang=en).
 
 ## Three style guides to try
 
@@ -18,19 +26,13 @@ In Halfday it means one walk and one main action on the first screen. The pitch 
 
 Each example includes a downloadable Markdown guide. Click **Pick references** to explore another direction for that project. The numbers belong to these examples. Decide which details matter for your project and what the next person or model can change.
 
-## Try your own brief
-
-[Pick from nine works at The Met](https://buttonsprite.github.io/visual-direction-moodboard/?lang=en). Tap **+**, open **My board**, change the brief and note the details you like. Copy your direction alone or include a request for a UI, slide or interior guide. Paste it into your AI agent. The page uses fixed examples and makes no model calls. Picks stay in your browser. [Art credits](docs/credits.md).
-
-The Skill helps an agent find real references for your particular project. After you choose, it can write a [style guide](references/style-guide.md). For a wedding, photo shoot or video, the pictures, sources and your own words may be all you need.
-
 ## Install
 
-[English ZIP](https://github.com/buttonsprite/visual-direction-moodboard/releases/download/v0.3.0/visual-direction-moodboard-v0.3.0.zip) · [中文 ZIP](https://github.com/buttonsprite/visual-direction-moodboard/releases/download/v0.3.0/visual-direction-moodboard-zh-v0.3.0.zip) · [All downloads](https://github.com/buttonsprite/visual-direction-moodboard/releases/tag/v0.3.0)
+[English ZIP](https://github.com/buttonsprite/visual-direction-moodboard/releases/download/v0.4.0/visual-direction-moodboard-v0.4.0.zip) · [中文 ZIP](https://github.com/buttonsprite/visual-direction-moodboard/releases/download/v0.4.0/visual-direction-moodboard-zh-v0.4.0.zip) · [All downloads](https://github.com/buttonsprite/visual-direction-moodboard/releases/tag/v0.4.0)
 
 Unzip the `visual-direction-moodboard` folder into your agent's skills directory. Choose one language. For Codex use `~/.codex/skills/` or `$CODEX_HOME/skills/`. For Claude Code use `~/.claude/skills/`. Keep a copy of local edits if you are upgrading. Reload your agent and try the following request.
 
-> Use visual-direction-moodboard to find real references for a weekend walking app. Let me choose. Then write guides for the mobile UI and pitch deck. Separate my picks from your suggestions and show me how to check the next screen or slide.
+> Use visual-direction-moodboard to find real references for a music festival pitch. I want the energy of a crowd and the ease of a summer evening. Group the images by feeling, link to the originals and let me pick first.
 
 The agent needs search and image access to discover references. It can also use images you supply. With local files and Python 3.9+, it can [make an offline gallery](references/deliverable-templates.md). In chat, numbered images work too. Paste your exported notes back into the conversation if the agent cannot see your picks.
 
