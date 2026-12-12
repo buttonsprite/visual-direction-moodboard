@@ -1,6 +1,6 @@
 ---
 name: visual-direction-moodboard
-description: Help someone find a visual direction through real references and their own reactions. Use for moodboards, style exploration, or finding the feel of a product, wedding, home, photo shoot, or video. Hand over the chosen images and a short brief that leaves creative execution open.
+description: Help someone find a visual direction through real references and their own reactions. Use for product UI, slides, interiors, weddings, photography or video. For repeatable work, turn chosen references into a style guide with type, sizes, layout, color or materials and lighting.
 ---
 
 # Visual Direction Moodboard
@@ -13,8 +13,8 @@ Help people recognize the feeling they want, even when they have no words for it
 
 **Look together.** Show the pictures early. Let people pick, mix, reject everything, or point to one detail. “Just the light” is useful feedback. Offer an observation when it helps, then follow their reaction. If a choice is ambiguous, ask what they want to take from it. If they delegate, identify your recommendations as your own.
 
-**Hand over the direction.** When the feeling is clear, give them the chosen references with sources and a few lines in their own language. Carry through real constraints and any details they specifically care about. Leave other choices open. A favorite picture is a clue, not permission to copy its whole composition.
+**Hand over the direction.** When the feeling is clear, give them the chosen references with sources and a few lines in their own language. Carry through real constraints and any details they specifically care about. Leave other choices open. If they love the light in a picture, leave the composition open.
 
-Stop there. Implementation belongs to a separate request. If the user also asked for execution, give the direction to that next task without adding extra rules.
+**Match the handoff to the work.** For inspiration alone, the pictures and a short direction are enough. For product UI, decks, interiors or repeatable work, use the [style guide](references/style-guide.md) once a direction is chosen. Give each role a usable value, its purpose, what may change and a way to verify it. Separate confirmed needs from proposed defaults. Test a second screen, slide or material substitution when feasible. Leave full production for an explicit request.
 
 For more examples, see [working with references](references/standard-workflow.md). For a reusable, local gallery, see [gallery and handoff](references/deliverable-templates.md). Images with short IDs in chat work too.

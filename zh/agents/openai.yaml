@@ -1,5 +1,5 @@
 interface:
   display_name: "共创情绪板"
-  short_description: "一起看真实作品，选出喜欢的感觉，把方向交给下一位创作者"
+  short_description: "看图定方向，为产品 UI、PPT 和装修整理可复用的设计规范"
   brand_color: "#C44324"
-  default_prompt: "用 $visual-direction-moodboard 找一些真实作品。先让我看看同一个想法有哪些不同的感觉，等我选完再整理方向。"
+  default_prompt: "用 $visual-direction-moodboard 陪我看图选方向，确定后按我的项目整理一份可以交给别人用的设计规范。"

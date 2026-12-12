@@ -1,5 +1,5 @@
 interface:
   display_name: "Visual Direction Moodboard"
-  short_description: "Find your style through real images and a few words"
+  short_description: "Turn references into a style guide for UI, slides or rooms"
   brand_color: "#C44324"
-  default_prompt: "Use $visual-direction-moodboard to show me different ways this could feel. Let's look at real references together before deciding on a direction."
+  default_prompt: "Use $visual-direction-moodboard to explore references with me, then turn my picks into a reusable guide for this project."

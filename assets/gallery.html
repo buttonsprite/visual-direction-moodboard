@@ -98,6 +98,10 @@ body:has(#board[open])>*:not(#board),#board button,#board textarea,#board .butto
 body:has(#board[open]){overflow:visible}#board[open]{display:block;position:static;inset:auto;width:100%;max-width:none;max-height:none;overflow:visible}
 #board .bar{position:static}#hand{display:block;font-size:19px;margin-bottom:15px}#list{grid-template-columns:1fr 1fr}.item img{height:170px}.printNote{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere}.source{font-size:11px}
 }
+#cases{display:inline-block;color:#a3381c;font-size:14px;margin-top:14px;text-decoration:underline;text-underline-offset:3px}
+.deliver{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+#output{font:inherit;color:inherit;background:#fffef9;padding:6px 9px;border:1px solid #bfb9a8;border-radius:4px}
+@media print{#cases,.deliver{display:none}}
 </style>
 </head>
 <body>
@@ -105,21 +109,30 @@ body:has(#board[open]){overflow:visible}#board[open]{display:block;position:stat
 <a class="brand" href="https://github.com/buttonsprite/visual-direction-moodboard" target="_blank" rel="noopener"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Buttonsprite</a>
 <div class="actions"><a class="repo" href="https://github.com/buttonsprite/visual-direction-moodboard" target="_blank" rel="noopener">GitHub ↗</a><button id="lang"></button><button class="pill" id="topPick"></button></div></nav></header>
 <main class="wrap">
-<div class="intro"><div class="tag">Visual Direction Moodboard</div><h1></h1><p id="hint"></p></div>
+<div class="intro"><div class="tag">Visual Direction Moodboard</div><h1></h1><p id="hint"></p><a id="cases" href="https://buttonsprite.github.io/visual-direction-moodboard/work.html"></a></div>
 <div id="gallery"></div>
 <div class="end"><p id="privacy"></p><button class="pill" id="open"></button></div>
 <footer><span id="credit"></span><a href="https://github.com/buttonsprite/visual-direction-moodboard" target="_blank" rel="noopener" id="repo"></a></footer>
 </main>
 <dialog id="light" aria-labelledby="current"><div class="row bar"><div id="arrows"><button class="arrow" id="prev">←</button><strong id="current"></strong><button class="arrow" id="next">→</button></div><button class="close">×</button></div><img id="large" alt=""><div class="bottom row"><div><strong id="title"></strong><br><a id="origin" class="source" target="_blank" rel="noopener"></a></div><button id="pickLarge" class="pill"></button></div></dialog>
 <dialog id="board" aria-labelledby="boardTitle"><div class="row bar"><strong id="boardTitle"></strong><button class="close">×</button></div>
-<div class="content"><input id="brief"><p id="hand"></p><div id="list"></div><p id="copyHelp"></p><textarea id="manual" readonly rows="6" hidden></textarea></div>
+<div class="content"><input id="brief"><p id="hand"></p><div class="deliver"><label for="output" id="make"></label><select id="output"><option value="brief"></option><option value="ui"></option><option value="ppt"></option><option value="room"></option></select></div><div id="list"></div><p id="copyHelp"></p><textarea id="manual" readonly rows="6" hidden></textarea></div>
 <div class="buttons"><span id="copyStatus" role="status"></span><button id="print"></button><button class="pill accent" id="copy"></button></div></dialog>
 <script id="works" type="application/json">__BOARD_DATA__</script>
 <script>
 'use strict';
 const data=JSON.parse(document.getElementById('works').textContent), images=data.images;
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const key='direction-__BOARD_KEY__', params=new URLSearchParams(location.search);
+const params=new URLSearchParams(location.search);
+const projects={
+ ui:[['Which feeling fits a walking app?','散步 App 想给人什么感觉？'],['I’m planning the mobile UI of a walking app.','我在为一款周末散步 App 确定界面风格。']],
+ ppt:[['How should this pitch feel?','想用什么风格介绍这款产品？'],['I’m pitching a walking app in a 16:9 slide deck.','我要做一份 16∶9 的散步 App 立项 PPT。']],
+ room:[['What would you keep in a reading corner?','你想把哪种感觉带到窗边？'],['I’m choosing materials and lighting for a reading corner by a window.','我要给窗边阅读角选材料和灯光。']]
+};
+const job=Object.hasOwn(projects,params.get('for'))?params.get('for'):'';
+const key='direction-__BOARD_KEY__'+(job?'-'+job:'');
+const [heading,projectBrief]=job?projects[job]:[data.title,data.brief];
+$('#output').value=job||'brief';
 let language=(params.get('lang')||navigator.language).startsWith('zh')?1:0, active=0, available=true;
 let state={picks:[],notes:{},brief:''};
 try{
@@ -170,9 +183,13 @@ function inspect(i){
  sync();if(!$('#light').open)$('#light').showModal()
 }
 function render(){
- document.documentElement.lang=t('en','zh-CN');document.title=data.title[language]+' · Buttonsprite';
- $('#lang').textContent=t('中文','English');$('h1').textContent=data.title[language];
+ document.documentElement.lang=t('en','zh-CN');document.title=heading[language]+' · Buttonsprite';
+ $('#lang').textContent=t('中文','English');$('h1').textContent=heading[language];
  $('#hint').textContent=t('Tap + on the images you like. Open My board to say what caught your eye.','点 ＋ 选图，点图片放大。打开「我的情绪板」，写下你想留下的细节。');
+ $('#cases').textContent=t('See style guides for a product, a pitch and a room ↗','查看产品 UI、PPT 和装修的设计规范 ↗');
+ $('#cases').href=(job?'work.html':'https://buttonsprite.github.io/visual-direction-moodboard/work.html')+'?lang='+t('en','zh')+(job?'#'+job:'');
+ $('#make').textContent=t('Copy as','复制内容');
+ ['brief','ui','ppt','room'].forEach((k,i)=>$('#output').options[i].textContent=[t('Direction only','只要方向说明'),t('Request a UI guide','请 AI 整理 UI 规范'),t('Request a slide guide','请 AI 整理 PPT 规范'),t('Request a room guide','请 AI 整理装修规范')][i]);
  $('#credit').textContent=t('Images link to their original collections.','点击作者名可查看作品出处。');
  $('#repo').textContent=t('Get the open-source skill on GitHub ↗','在 GitHub 获取开源 Skill ↗');
  $('#gallery').replaceChildren();
@@ -190,7 +207,7 @@ function render(){
 function board(){
  $('#copyStatus').textContent='';$('#manual').hidden=true;const n=state.picks.length;
  $('#boardTitle').textContent=t('My moodboard','我的情绪板')+'  ·  '+n;
- $('#brief').value=state.brief||data.brief[language];$('#hand').textContent=$('#brief').value;
+ $('#brief').value=state.brief||projectBrief[language];$('#hand').textContent=$('#brief').value;
  $('#list').replaceChildren();$('#copyHelp').textContent=n?'':t('Choose + on a picture to start your board.','回到图库，点图片上的 ＋ 就能收进来。');
  $('#print').disabled=$('#copy').disabled=!n;
  for(const i of state.picks){
@@ -203,13 +220,19 @@ function board(){
   line.append(el('strong','',d.id+'   '+d.caption[language]),b);
   box.append(photo(d),line,note,print,source(d,true));$('#list').append(box)
  }
- if(!$('#board').open)$('#board').showModal()
+ $('#output').onchange();if(!$('#board').open)$('#board').showModal()
 }
 function changed(){$('#manual').hidden=true;$('#copyStatus').textContent=''}
+$('#output').onchange=()=>{changed();$('#copy').textContent=$('#output').value==='brief'?t('Copy direction','复制给创作者'):t('Copy for AI','复制给 AI')};
 function brief(){
+ const need={
+ ui:t('Prepare a product UI style guide. Specify the target viewport, typefaces, fallbacks, type sizes, weights, line heights, colors by role, spacing, imagery and component states. Check a second screen with long content.','请整理产品 UI 设计规范。写清目标画布、字体及回退、字号、字重、行高、语义色、间距、图像和组件状态。给出第二个页面的长文案检查办法。'),
+ ppt:t('Prepare a slide style guide. Include aspect ratio, fonts and fallbacks, type scale and leading in points, slide layouts, alignment, image treatment, and chart and source rules. Show how to check a new slide.','请整理 PPT 设计规范。写清比例、字体及回退、各级字号与行距（pt）、页型、对齐、图像、图表及来源。说明如何验收新加的一页。'),
+ room:t('Prepare an interior style guide. Describe color distribution, finishes, light by time of day, furniture scale, substitutions, and sample checks. List dimensions to measure on site.','请整理装修风格规范。写清色彩面积、材质光泽、分时灯光、家具比例、替换方案与打样办法。列出需要现场实测的尺寸。')
+ }[$('#output').value];
  return [$('#brief').value,t('These are the references I picked.','这些是我选的参考。'),
  ...state.picks.map(i=>{const d=images[i];return [d.id+' · '+d.credit[language],state.notes[i],d.source].filter(Boolean).join('\n')}),
- t('Use these as a starting point. Leave the execution open.','参考这些感觉，具体怎么做留给你发挥。')].join('\n\n')
+ need?need+' '+t('Keep my choices distinct from suggested defaults. Leave other decisions open.','请把我的选择和你建议的参数分开写。其余地方留给创作者发挥。'):t('Use these as a starting point. Leave the execution open.','参考这些感觉，具体怎么做留给你发挥。')].join('\n\n')
 }
 $('#brief').oninput=()=>{state.brief=$('#brief').value;$('#hand').textContent=state.brief;save();changed()};
 $('#lang').onclick=()=>{language=1-language;render()};

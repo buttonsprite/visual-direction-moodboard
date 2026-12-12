@@ -15,3 +15,7 @@ The pictures illustrate different interpretations of summer. Their original titl
 | 07 | [Joseph Mallord William Turner · Venice, from the Porch of Madonna della Salute, ca. 1835 · The Met](https://www.metmuseum.org/art/collection/search/437853) |
 | 08 | [Winslow Homer · The Veteran in a New Field, 1865 · The Met](https://www.metmuseum.org/art/collection/search/11145) |
 | 09 | [Edgar Degas · A Woman Seated beside a Vase of Flowers, 1865 · The Met](https://www.metmuseum.org/art/collection/search/436121) |
+
+## Work examples
+
+The Halfday product and slide examples use works 01 and 05. The reading corner illustration includes work 04. These pictures demonstrate how the same reference can inform different decisions. Halfday and its metrics are illustrative. The three project quotes describe fictional briefs.

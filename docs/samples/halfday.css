@@ -1,0 +1,33 @@
+/* Halfday · mobile web UI example, 390 CSS px artboard. */
+.halfday {
+  --paper: #FBF8EF;
+  --ink: #173B3D;
+  --action: #105960;
+  --accent: #AA4023;
+  --quiet: #526760;
+  --soft: #DBE8E2;
+  --sans: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --page-title: 700 28px/36px var(--sans);
+  --section: 700 20px/28px var(--sans);
+  --body: 400 16px/26px var(--sans);
+  --control: 700 16px/24px var(--sans);
+  --meta: 400 14px/22px var(--sans);
+  --unit: 4px;
+  --margin: 20px;
+  --radius: 12px;
+  color:var(--ink); background:var(--paper); font:var(--body);
+  text-align:left; overflow-wrap:anywhere; padding:var(--margin);
+}
+.halfday * {box-sizing:border-box}
+.halfday h2,.halfday h3,.halfday p{margin:0}
+.halfday h2 {font:var(--page-title)}
+.halfday h3 {font:var(--section)}
+.halfday .meta {font:var(--meta);color:var(--quiet);font-variant-numeric:tabular-nums}
+.halfday .lead{display:block;margin:16px 0;border-radius:var(--radius);object-fit:cover;width:100%;aspect-ratio:16/9}
+.halfday .action {display:block;width:100%;min-height:48px;padding:12px 16px;border:0;border-radius:var(--radius);background:var(--action);color:white;font:var(--control);cursor:pointer}
+.halfday .action:hover:not(:disabled){background:var(--ink)}
+.halfday .action:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.halfday .action:active:not(:disabled){background:#0C383D}
+.halfday .action[aria-pressed=true],.halfday .action:disabled{background:var(--soft);color:var(--ink)}
+.halfday .action:disabled{cursor:not-allowed}
+.halfday .warning{color:var(--accent);font:var(--meta)}
