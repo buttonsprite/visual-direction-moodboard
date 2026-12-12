@@ -1,5 +1,37 @@
 # A gallery you can take with you
 
+## Collect by feeling
+
+For a local picker grouped by keyword, use Python 3.9 or later from the repository root. This template has Chinese controls. Place the UTF-8 manifest beside images suitable for the intended use. Replace the illustrative file, credit and link below with real ones. Use a separate collection ID per project and keep work IDs stable when adding images.
+
+~~~json
+{
+  "collection": "reading-demo",
+  "tasks": [{"name": "App", "hint": "阅读入口", "first": ["安静"]}],
+  "words": [
+    {"name": "安静", "en": "Quiet", "aliases": ["calm"], "hint": "看字与图的距离", "order": {"App": ["a1"]}}
+  ],
+  "items": [
+    {
+      "id": "a1", "task": "App", "language": "中文", "title": "示意条目",
+      "style": "书籍装帧", "moods": ["安静"], "kind": "产品展示图",
+      "credit": "示例作者", "file": "cover.jpg", "source": "https://example.org/work",
+      "observation": "书名和风景分居两侧。", "reasons": {"安静": "两者之间的空白让人停下来。"}
+    }
+  ]
+}
+~~~
+
+~~~sh
+python3 scripts/collection.py /path/to/collection.json /path/to/picker.html
+~~~
+
+The first array picks the opening words for a task. Optional order lists prioritize specific works. Give each work one or more moods and use reasons for word-specific observations. The optional also file adds a second image of the same project. Use imageSource and alsoSource for HTTPS image credits. Check the images, original links, clipboard, print and persistence with one image saved under two words.
+
+The picker searches local material only. New words allow manual cross-medium selection or a search request to share with an agent. Hand off the board and the person's own comments before discussing further work.
+
+## Browse one set of images
+
 If you have a few images and a conversation is enough, show them with short IDs and source links. For a larger set, the included offline gallery lets people choose, zoom, annotate, print their board, and copy feedback.
 
 Save a UTF-8 file called `board.json` beside the images you have permission to include. Add entries as needed. Keep IDs stable when you add a new round. Fields accept plain text or an array of English and Chinese text, in that order.

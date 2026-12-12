@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>找参考 · 情绪板</title>
+<style>
+:root{--bg:#faf9f6;--ink:#242321;--muted:#716e66;--line:#dfddd6;--red:#b73520;--pink:#fbe6de}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0}
+button,select,input,textarea{font:inherit;color:inherit;max-width:100%;background:none;border:0;padding:0}
+button,select,summary{cursor:pointer}
+a{text-decoration:none;color:inherit}
+a:hover,button:hover{color:var(--red)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e36a47;outline-offset:3px}
+p,h1,h2,h3,figure{margin:0}
+p,h2,h3,a{overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.22;letter-spacing:-.02em}
+h1{font-size:34px}h2{font-size:28px}h3{font-size:17px}
+small,.sub{font-size:13px;color:var(--muted)}
+.page{width:min(92%,1230px);margin:auto}
+.line,.bar,.tools,.heading,.cap,nav,.brand,.word,.filters,form,.opts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,.heading,.cap{justify-content:space-between}
+header{border-bottom:1px solid var(--line)}
+.bar{min-height:76px}
+.brand{font-size:20px;font-weight:750;gap:14px;letter-spacing:-.04em}
+.mark{display:inline-block;width:22px;height:26px;transform:rotate(9deg);background:#ea593a;border-radius:3px;box-shadow:0 0 0 2px var(--bg);position:relative;margin-left:6px}
+.mark:before{content:"";position:absolute;left:-6px;bottom:0;width:100%;height:100%;border:1.8px solid var(--ink);border-radius:4px;transform-origin:bottom left;transform:rotate(-21deg);z-index:-1}
+.brand em{font:italic 19px Georgia,serif;color:var(--muted);letter-spacing:-.02em}
+nav{gap:30px;font-weight:550}
+nav button{padding:9px 0;color:var(--muted)}
+nav button.on{color:var(--ink);box-shadow:0 2px var(--red)}
+.pill,.save,select,.search,.field,textarea{padding:8px 15px;border:1px solid #d9d7d0;background:#fff;border-radius:9px;line-height:1.4;font-size:14px}
+select{padding:8px 10px}
+.pill:hover,.save:hover{border-color:var(--red)}
+.dark,.dark:hover,nav .dark.on{background:var(--ink);color:white;box-shadow:none;border:1px solid var(--ink)}
+.dark:hover{background:#4b4945}
+.qty{display:inline-block;font:12px/1.7 system-ui;min-width:21px;margin-left:5px;border-radius:12px;padding:0 5px;background:#eeeae4;color:#605d59;font-variant-numeric:tabular-nums}
+.dark .qty{background:#ffffff32;color:white}
+.intro{padding:30px 0 25px;border-bottom:1px solid var(--line)}
+.line+.line{margin-top:18px}
+.line{gap:13px}
+.label{font-size:14px;min-width:70px;font-weight:600}
+.switch{display:inline-flex;gap:3px;padding:4px;background:#ebe9e3;border-radius:11px;max-width:100%}
+.switch button{min-width:77px;padding:5px 14px;border-radius:8px;font-weight:550;color:#66625b}
+.switch .on{color:var(--ink);background:white;box-shadow:0 1px 3px #20160625}
+.end{margin-left:auto}
+.under{color:var(--muted);font-size:13px;text-decoration:underline;text-decoration-color:#bdb7ad;text-underline-offset:5px;padding:7px 0}
+.opts{gap:7px;flex:1}
+.chip{font-size:14px;line-height:1.4;border:1px solid var(--line);border-radius:22px;padding:7px 13px;background:#fff}
+.chip.selected,.save.saved{background:var(--pink);color:#a92e18;border-color:transparent;font-weight:600}
+.chip.selected:before{content:'✓ ';font-size:12px}
+form{gap:0;border-radius:22px;border:1px dashed #c6c0b6;padding:3px 11px}
+form input{width:82px;font-size:14px}
+form button{font-size:19px;color:var(--muted);line-height:1.45}
+.block{padding:30px 0 31px}
+.block+.block{border-top:1px solid var(--line)}
+.heading{margin-bottom:18px;gap:12px}
+.word{gap:10px;align-items:baseline}
+.word i{font:italic 20px Georgia,serif;color:var(--muted)}
+.word b{font:500 14px ui-monospace,monospace;color:var(--red);align-self:center;padding-right:3px}
+.word .sub{margin-left:8px;font-size:14px}
+.more{font-size:14px;font-weight:550;padding:5px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px}
+.frame{display:flex;position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;align-items:center;justify-content:center;background:#eeeae3;border-radius:9px;gap:7px;isolation:isolate}
+.frame:after{content:"";position:absolute;inset:0;border:1px solid #0000000e;border-radius:inherit;pointer-events:none}
+.frame img,.detail img{min-width:0;width:100%;height:100%;object-fit:contain}
+.pair{aspect-ratio:1.05/1}
+.pair img,.detail .pair img{width:auto;max-width:49%}
+.frame .zoom{position:absolute;right:10px;bottom:10px;opacity:0;background:#fff;color:var(--ink);padding:4px 11px;border-radius:6px;font-size:12px;transition:opacity .18s}
+.frame:hover .zoom,.frame:focus .zoom{opacity:1}
+.cap{align-items:flex-start;margin-top:14px;flex-wrap:nowrap;gap:6px}
+.cap h3{margin:3px 0 4px}
+.cap h3 button{text-align:left}
+.credit{color:var(--muted);font-size:12px;line-height:1.5}
+.save{flex:none;font-size:13px;padding:6px 10px;border-radius:20px}
+.card p{font-size:14px;color:#55534d;margin-top:8px;line-height:1.65}
+.card .memo{color:var(--red)}
+.tools{gap:9px}
+.filters{margin:20px 0;gap:9px}
+.search{flex:1;min-width:165px}
+.field{width:min(100%,580px)}
+.block>p{margin-top:9px;color:var(--muted)}
+.empty{padding:30px;text-align:center;background:#f1efe9;border-radius:10px}
+.empty p{margin-bottom:12px}
+.empty .tools{justify-content:center}
+textarea{width:100%;display:block;margin:12px 0 8px;resize:vertical;min-height:70px}
+footer{padding:25px 0 55px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+dialog{width:min(92%,1030px);border:0;padding:26px;border-radius:18px;background:var(--bg);color:var(--ink);max-height:91vh;overscroll-behavior:contain}
+dialog::backdrop{background:#171511aa}
+body:has(dialog[open]){overflow:hidden}
+.close{background:#eae7df;font-size:23px;border-radius:50%;width:36px;height:36px;line-height:1;flex:none}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,32%);gap:24px;margin-top:10px;align-items:center}
+.detail figure{height:min(57vh,485px);display:flex;align-items:center;justify-content:center;gap:8px}
+.detail .pair{aspect-ratio:auto}
+.detail p{margin:8px 0}
+.detail .tools{margin:14px 0}
+.detail select{max-width:68%}
+.detail .save{padding:10px 16px}
+.detail a,.accent{color:var(--red)}
+#notice{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:30px;padding:10px 20px;min-width:max-content;z-index:5}
+#notice:empty,#paper{display:none}
+@media(max-width:1020px){.grid{gap:25px 16px}.word .sub{margin:0}.label{min-width:58px}.brand em{display:none}.opts{flex-basis:86%}.detail{grid-template-columns:1fr 275px}}
+@media(max-width:760px){
+ .page{width:91%}.brand{font-size:18px}nav{gap:13px;font-size:13px}.bar{min-height:64px;gap:9px}.intro{padding:19px 0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.line{gap:9px}.line+.line{margin-top:12px}.line .sub{display:none}
+ .word .sub{width:100%;font-size:13px}.block .heading:has(.word){position:relative}.block .heading .more{position:absolute;right:0;top:0}.word i{font-size:17px}.word{gap:5px 8px;flex:1}.word h2{max-width:calc(100% - 148px)}.word b{font-size:12px}
+ .block{padding:23px 0}.heading{align-items:flex-start;margin-bottom:14px}.heading .more{font-size:13px}
+ .chip{padding:6px 10px;font-size:13px}.label{display:none}.opts{gap:6px}.switch button{min-width:59px;padding:5px 10px;font-size:14px}
+ .detail{display:block}.detail figure{height:auto}.detail figure img{max-height:42vh}.detail h2{margin-top:15px}dialog{padding:16px}
+ h2{font-size:24px}h1{font-size:28px}.card p{margin-top:6px}.cap{margin-top:10px}
+}
+@media(max-width:560px){
+ .brand{font-size:0;gap:0}.mark{width:17px;height:22px}.grid{grid-template-columns:minmax(0,1fr);gap:25px}
+ nav{gap:16px}nav .pill{font-size:13px;padding:7px 10px}.line .under{font-size:12px}
+ .qty{margin-left:3px}.under{font-size:12px}.block .tools{gap:7px}.card p{font-size:14px}.empty{padding:24px 10px}
+}
+@media(max-width:375px){nav{gap:11px}nav .pill{padding:6px}nav button:nth-child(2) .qty{display:none}.switch button{min-width:48px;padding:5px 8px}}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+ body{background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body>*:not(#paper),dialog,dialog::backdrop{display:none!important}
+ #paper{display:block}#paper h1{font-size:21pt}#paper h2{margin:22px 0 10px;font-size:17pt;break-after:avoid}
+ #paper section{break-inside:avoid}#paper article{display:flex;gap:18px;padding:15px 0;border-top:1px solid #ccc;break-inside:avoid}
+ #paper figure{display:flex;flex:none;width:80mm;justify-content:center;gap:4px}
+ #paper img{max-width:100%;max-height:62mm;object-fit:contain}#paper figure img:nth-last-child(2),#paper figure img+img{max-width:49%}
+ #paper a{display:block;font-size:9pt;color:#555}#paper p{font-size:10pt;white-space:pre-wrap}
+}
+</style></head>
+<body>
+<header><div class="page bar"><div class="brand"><span class="mark"></span>情绪板<em>Moodboard</em></div><nav id="nav" aria-label="主菜单"></nav></div></header>
+<main id="main" class="page"></main>
+<footer class="page">图像版权归原作者或权利人所有，仅供个人选图参考。点击作品名查看出处。<span id="storage"></span></footer>
+<dialog id="box" aria-label="参考详情"></dialog>
+<div id="notice" role="status"></div><div id="paper"></div>
+<script type="application/json" id="data">__COLLECTION_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
+$('data').remove();
+const {tasks,words,items}=data;
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=new Map(items.map(i=>[i.id,i])), byName=new Map(words.map(w=>[w.name,w]));
+const storageKey='moodboard:collection:'+data.collection;
+let state={task:0,selected:tasks.map(t=>[...t.first]),extras:[],brief:'',entries:[]};
+const warn=()=>$('storage').textContent='浏览器未允许本地保存，请在关闭前导出。';
+try{const old=JSON.parse(localStorage.getItem(storageKey));if(old&&old.selected?.length===tasks.length&&tasks[old.task]&&Array.isArray(old.entries)){
+  state=old;state.entries=state.entries.filter(p=>byId.has(p.id));
+}}catch{warn()}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{warn()}}
+let mode='find',expanded=new Set(),q='',taskFilter='',language='',wordFilter='',target='',focused=null,timer;
+const task=()=>tasks[state.task], active=()=>state.selected[state.task];
+const names=()=>[...words.map(w=>w.name),...state.extras];
+const entry=(id,m)=>state.entries.find(p=>p.id===id&&p.word===m);
+const picked=()=>state.entries.filter(p=>p.kept);
+function record(id,word){
+ let p=entry(id,word);
+ if(!p){p={id,word,kept:false,note:''};state.entries.push(p)}
+ return p;
+}
+const group=list=>[...new Set(list.map(p=>p.word))].map(word=>[word,list.filter(p=>p.word===word)]);
+const link=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
+const opt=(v,label,select)=>'<option value="'+esc(v)+'"'+(v===select?' selected':'')+'>'+esc(label)+'</option>';
+const options=(list,select)=>list.map(v=>opt(v,v,select)).join('');
+const cmd=(action,label,cls='pill',attrs='')=>'<button type="button" class="'+cls+'" data-do="'+action+'" '+attrs+'>'+label+'</button>';
+const arg=(key,value)=>' data-'+key+'="'+esc(value)+'"';
+const attrs=(id,w)=>arg('id',id)+arg('word',w);
+const xbtn=cmd('close','×','close','aria-label="关闭"');
+function notify(s){$('notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',2100)}
+function nav(){
+ $('nav').innerHTML=[['find','按感觉找图'],['all','作品库<span class="qty">'+items.length+'</span>'],['board','我的情绪板<span class="qty">'+picked().length+'</span>']].map(([v,l])=>
+ cmd(v,l,(v==='board'?'pill dark ':'')+(mode===v?'on':''),mode===v?'aria-current="page"':'')).join('');
+}
+function matches(w){
+ const ids=byName.get(w)?.order?.[task().name]||[];
+ const extra=items.filter(i=>i.task===task().name&&!ids.includes(i.id)&&(i.moods.includes(w)||entry(i.id,w)?.kept));
+ return [...ids.map(id=>byId.get(id)),...extra];
+}
+function images(i){return '<img alt="'+esc(i.title+' · '+i.style)+'" src="'+i.file+'">'+(i.also?'<img alt="'+esc(i.title)+' · 同项目对照图" src="'+i.also+'">':'')}
+function pickButton(i,w){
+ const kept=entry(i.id,w)?.kept;
+ return cmd('pick',kept?'✓ 已收下':'＋ 收下','save'+(kept?' saved':''),attrs(i.id,w)+' aria-pressed="'+!!kept+'" aria-label="'+(kept?'移除':'收下')+esc(i.title+' · '+w)+'"');
+}
+const reason=(i,w)=>Object.hasOwn(i.reasons||{},w)?i.reasons[w]:i.observation;
+function card(i,w){
+ const p=entry(i.id,w),args=attrs(i.id,w);
+ const open=cmd('open',images(i)+'<span class="zoom">放大看</span>','frame'+(i.also?' pair':''),args+' aria-label="放大查看 '+esc(i.title)+'"');
+ return '<article class="card"'+args+'>'+open+'<div class="cap"><div><h3>'+cmd('open',esc(i.style),'',args)+'</h3><div class="credit">'+link(i.source,i.title)+' · '+esc(i.kind)+'</div></div>'+
+ (mode==='board'?cmd('remove','移除','save',args):pickButton(i,w))+'</div><p>'+esc(reason(i,w))+'</p>'+
+ (mode==='board'?'<textarea class="memo" aria-label="喜欢'+esc(i.title)+'的地方" placeholder="我想保留的是…" '+args+'>'+esc(p?.note)+'</textarea>':p?.kept&&p.note?'<p class="memo">'+esc(p.note)+'</p>':'')+'</article>';
+}
+function original(w){
+ const values=(state.originals||[]).filter(r=>r.word===w).map(r=>r.raw);
+ return values.length?w+'（'+values.join('、')+'）':w;
+}
+function section(w,j,chosen){
+ const word=byName.get(w),all=chosen||matches(w),full=expanded.has(w)||!!chosen;
+ const title='<div class="word"><b>'+String(j+1).padStart(2,'0')+'</b><h2>'+esc(original(w))+'</h2><i>'+esc(word?.en)+'</i><span class="sub">'+esc(chosen?chosen.length+' 个参考':word?.hint)+'</span></div>';
+ const toggle=all.length>3&&!chosen?cmd('expand',full?'收起 ↑':'查看全部 '+all.length+' 个 ↓','more',arg('word',w)+' aria-expanded="'+full+'"'):'';
+ const body=all.length?'<div class="grid">'+(full?all:all.slice(0,3)).map(i=>card(i,w)).join('')+'</div>':
+ '<div class="empty"><p>还没收录「'+esc(w)+'」的参考。可以从其他作品里挑，也可以带着这个词继续找。</p><div class="tools">'+cmd('browse','从作品库挑图','pill',arg('word',w))+cmd('request','复制找图需求','pill',arg('word',w))+'</div></div>';
+ return '<section class="block"'+arg('group',w)+'><div class="heading">'+title+toggle+'</div>'+body+'</section>';
+}
+function find(){
+ const chips=names().map(w=>cmd('word',esc(w),'chip'+(active().includes(w)?' selected':''),arg('word',w)+' aria-pressed="'+active().includes(w)+'"')).join('');
+ return '<div class="intro"><div class="line"><span class="label">我在做</span><div class="switch">'+tasks.map((t,j)=>cmd('task',esc(t.name),j===state.task?'on':'',arg('index',j)+' aria-pressed="'+(j===state.task)+'"')).join('')+'</div><span class="sub">'+esc(task().hint)+'</span>'+cmd('project',state.brief?'编辑找图需求 ↗':'写下找图需求 ↗','under end')+'</div>'+
+ '<div class="line"><span class="label">想传达</span><div class="opts">'+chips+'<form id="add"><input id="custom" maxlength="48" aria-label="添加关键词" placeholder="自己写…" autocomplete="off"><button aria-label="添加">＋</button></form></div></div></div>'+
+ (active().map((w,j)=>section(w,j)).join('')||'<div class="block"><div class="empty">选一个感觉，或写下你自己的词。</div></div>');
+}
+function library(){
+ if(!target)target=active()[0]||names()[0];
+ const languages=[...new Set(items.map(i=>i.language))];
+ return '<section class="block"><div class="heading"><h1>作品库</h1><label>收进 <select id="target">'+options(names(),target)+'</select></label></div>'+
+ '<div class="filters"><input class="search" id="query" value="'+esc(q)+'" placeholder="搜作品、设计语言、作者或画面细节" aria-label="搜索作品">'+
+ '<select id="medium" aria-label="工作场景">'+opt('','全部场景',taskFilter)+options(tasks.map(t=>t.name),taskFilter)+'</select>'+
+ '<select id="region" aria-label="语境">'+opt('','中英语境',language)+options(languages,language)+'</select>'+
+ '<select id="mood" aria-label="按感觉筛选">'+opt('','全部感觉',wordFilter)+options(names(),wordFilter)+'</select>'+cmd('reset','重置','under')+'</div>'+
+ '<div id="results"></div></section>';
+}
+function results(){
+ const s=q.trim().toLowerCase(),list=items.filter(i=>
+ (!taskFilter||i.task===taskFilter)&&(!language||i.language===language)&&
+ (!wordFilter||i.moods.includes(wordFilter)||entry(i.id,wordFilter)?.kept)&&
+ [i.id,i.title,i.style,i.observation,...Object.values(i.reasons||{}),i.credit,i.kind,i.task,i.sourceTitle,...i.moods.flatMap(m=>[m,byName.get(m)?.en,...(byName.get(m)?.aliases||[])])].join(' ').toLowerCase().includes(s));
+ $('results').innerHTML='<div class="heading sub" role="status">'+list.length+' 个参考 · 选图时可以跨场景收集</div>'+(list.length?'<div class="grid">'+list.map(i=>card(i,target)).join('')+'</div>':'<div class="empty">没有匹配的参考，换个词或调整筛选条件试试。</div>');
+}
+function board(){
+ const list=picked();
+ return '<div class="intro"><div class="heading"><h1>我的情绪板</h1><div class="tools">'+cmd('request','继续找图')+
+ (list.length?cmd('copy','复制选图')+cmd('download','下载笔记')+cmd('print','打印 / PDF','pill dark'):'')+'</div></div>'+
+ '<textarea id="brief" rows="2" aria-label="项目说明" placeholder="这次想做什么？比如，给独立音乐节做一份招商提案。">'+esc(state.brief)+'</textarea></div>'+
+ (list.length?group(list).map(([w,ps],j)=>section(w,j,ps.map(p=>byId.get(p.id)))).join(''):
+ '<div class="block"><div class="empty"><p>看到合适的画面，点「＋ 收下」。这里会按感觉放在一起，留出写想法的地方。</p>'+cmd('find','去找参考','pill dark')+'</div></div>');
+}
+function render(){
+ nav();$('main').innerHTML=mode==='find'?find():mode==='all'?library():board();
+ if(mode==='all')results();
+}
+function refreshSelection(){
+ nav();
+ document.querySelectorAll('.card').forEach(el=>{
+  const b=el.querySelector('[data-do="pick"]');
+  if(b)b.outerHTML=pickButton(byId.get(el.dataset.id),el.dataset.word);
+ });
+}
+function noteText(){
+ const rows=['# 我的情绪板',state.brief,''];
+ for(const [w,list] of group(picked())){
+  rows.push('## '+original(w));
+  for(const p of list){
+   const i=byId.get(p.id);
+   rows.push('- '+i.title+' · '+i.task+' · '+i.style,'  '+i.kind+' / '+i.credit,'  '+i.source,'  画面观察｜'+reason(i,w));
+   if(p.note.trim())rows.push('  我的标注｜'+p.note.trim().replace(/\n/g,'\n  '));
+  }
+  rows.push('');
+ }
+ return rows.join('\n');
+}
+function requestText(w){
+ const list=w?[w]:[...new Set(mode==='board'&&picked().length?picked().map(p=>p.word):active())];
+ return (mode==='board'?'我在为这个项目收集参考。':'我在做'+task().name+'。')+(state.brief?'\n'+state.brief:'')+'\n'+(list.length?'想传达「'+list.map(original).join('」「')+'」。':'请从我的描述里提取几个感觉词。')+
+ '\n请按每个词分别收集真实作品，找几种一眼能看出差异的表达。打开原作核对图片，标出作品名、作者或来源和链接，指出画面中什么细节带来了这种感觉。没有合适的就留空。先给我看参考图，等我选好再讨论制作。'+(picked().length?'\n\n这些是我已经收下的图和标注，请沿着喜欢的细节继续找，避免重复。\n'+noteText():'');
+}
+function printBoard(){
+ $('paper').innerHTML='<h1>我的情绪板</h1><p>'+esc(state.brief)+'</p>'+group(picked()).map(([w,list])=>'<section><h2>'+esc(original(w))+'</h2>'+list.map(p=>{
+  const i=byId.get(p.id);
+  return '<article><figure>'+images(i)+'</figure><div><h3>'+esc(i.title)+' · '+esc(i.style)+'</h3><small>'+esc(i.task+' · '+i.kind+' · '+i.credit)+'</small><p>'+esc(reason(i,w))+'</p>'+(p.note.trim()?'<p><b>我的标注</b>　'+esc(p.note)+'</p>':'')+link(i.source,i.source)+'</div></article>';
+ }).join('')+'</section>').join('');
+}
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);if($('box').open)$('box').close();notify('已复制')}
+ catch{
+  show('<div class="heading"><h2>选中后复制</h2>'+xbtn+'</div><textarea id="manual" rows="12" readonly>'+esc(text)+'</textarea>');
+  $('manual').select();
+ }
+}
+function download(){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([noteText()],{type:'text/markdown;charset=utf-8'}));
+ a.href=url;a.download='我的情绪板.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function show(html){
+ $('box').innerHTML=html;if(!$('box').open)$('box').showModal();
+}
+function project(){
+ show('<div class="heading"><h2>这次要找什么？</h2>'+xbtn+'</div><p>给「'+esc(task().name)+'」找参考 · '+esc(active().join(' / '))+'</p>'+
+ '<textarea id="brief" rows="3" aria-label="项目说明" placeholder="比如，给独立音乐节做一份招商提案。想保留年轻人的随意感。">'+esc(state.brief)+'</textarea>'+
+ '<div class="tools">'+cmd('close','保存')+cmd('request','复制找图需求','pill dark')+'</div><p class="sub" style="margin-top:14px">在本地作品库里自由挑图。需要补充作品时，把需求发给 AI 继续收集。</p>');
+}
+function detail(i,w){
+ focused=i.id;
+ const p=entry(i.id,w);
+ show('<div class="heading"><div><h3>'+esc(i.title)+'</h3><small>'+esc(i.task+' · '+i.kind+' · '+i.credit)+'</small></div>'+xbtn+'</div>'+
+ '<div class="detail"><figure class="'+(i.also?'pair':'')+'">'+images(i)+'</figure><div><h2>'+esc(i.style)+'</h2><p>'+esc(reason(i,w))+'</p>'+
+ '<p class="sub">可能的感受　'+esc(i.moods.join(' / '))+'</p><div class="tools sub">'+link(i.source,'查看作品')+
+ (i.imageSource&&i.imageSource!==i.source?link(i.imageSource,'主图出处'):'')+(i.alsoSource?link(i.alsoSource,'对照图出处'):'')+'</div>'+
+ '<label>收进　<select id="to">'+options(names(),w)+'</select></label>'+
+ '<textarea id="note" rows="3" placeholder="写下喜欢的地方，自动收进这个词下。" aria-label="选图标注" '+attrs(i.id,w)+'>'+esc(p?.note)+'</textarea>'+
+ '<div class="tools">'+pickButton(i,w)+cmd('close','完成','pill dark')+'</div></div></div>');
+}
+function go(v){
+ mode=v;render();window.scrollTo(0,0);
+}
+function clearFilters(){q=taskFilter=language=wordFilter=''}
+document.addEventListener('click',async e=>{
+ const button=e.target.closest('button[data-do]');
+ if(!button){if(e.target===$('box')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('box').close()}return}
+ const {do:action,id,word:w,index}=button.dataset;
+ switch(action){
+ case 'find':case 'board':go(action);break;
+ case 'all':target=active()[0]||names()[0];go('all');break;
+ case 'task':state.task=+index;expanded.clear();persist();render();break;
+ case 'word':{
+  const a=active();if(a.includes(w))a.splice(a.indexOf(w),1);else a.unshift(w);
+  persist();render();break;
+ }
+ case 'expand':{
+  const before=button.closest('section').getBoundingClientRect().top;
+  expanded.has(w)?expanded.delete(w):expanded.add(w);render();
+  const after=[...document.querySelectorAll('[data-group]')].find(el=>el.dataset.group===w);
+  window.scrollBy(0,after.getBoundingClientRect().top-before);break;
+ }
+ case 'open':detail(byId.get(id),w);break;
+ case 'close':$('box').close();break;
+ case 'project':project();break;
+ case 'pick':case 'remove':{
+  const p=record(id,w);p.kept=!p.kept;persist();
+  if($('box').open){button.outerHTML=pickButton(byId.get(id),w)}
+  else{refreshSelection();if(mode==='board'||(mode==='find'&&!byId.get(id).moods.includes(w))||(mode==='all'&&wordFilter===w))render();notify(p.kept?'已收进「'+w+'」':'已移除')}
+  break;
+ }
+ case 'browse':clearFilters();target=w;go('all');break;
+ case 'reset':clearFilters();render();break;
+ case 'request':await copy(requestText(w));break;
+ case 'copy':await copy(noteText());break;
+ case 'download':download();break;
+ case 'print':printBoard();await Promise.all([...$('paper').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));window.print();break;
+ }
+});
+$('box').addEventListener('close',()=>{focused=null;$('box').innerHTML='';render()});
+window.addEventListener('beforeprint',printBoard);
+window.addEventListener('afterprint',()=>{$('paper').innerHTML=''});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='brief'){state.brief=el.value;persist()}
+ if(el.id==='query'){q=el.value;results()}
+ if(el.id==='note'||el.matches('textarea.memo')){
+  const {id,word}=el.dataset,p=record(id,word);p.note=el.value;
+  if(el.id==='note'&&!p.kept&&el.value.trim()){p.kept=true;$('box').querySelector('[data-do=pick]').outerHTML=pickButton(byId.get(id),word)}
+  persist();
+ }
+});
+document.addEventListener('change',e=>{
+ const {id,value}=e.target;
+ if(id==='to'){detail(byId.get(focused),value);return}
+ if(id==='target')target=value;else if(id==='medium')taskFilter=value;else if(id==='region')language=value;
+ else if(id==='mood'){wordFilter=value;if(value){target=value;$('target').value=value}}else return;
+ results();
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();if(e.target.id!=='add')return;
+ const values=$('custom').value.split(/[；，、,;\/\n]+/).map(t=>t.trim()).filter(Boolean);
+ if(!values.length)return;
+ let last;
+ for(const v of values){
+  const alias=words.find(w=>[w.name,w.en,...(w.aliases||[])].some(a=>a&&a.toLowerCase()===v.toLowerCase()));
+  last=alias?.name||v;
+  if(last!==v){state.originals??=[];if(!state.originals.some(r=>r.word===last&&r.raw===v))state.originals.push({word:last,raw:v})}
+  if(!names().includes(last))state.extras.push(last);
+  if(!active().includes(last))active().unshift(last);
+ }
+ persist();render();
+ [...document.querySelectorAll('[data-group]')].find(el=>el.dataset.group===last)?.scrollIntoView({block:'start'});
+});
+render();
+</script></body></html>

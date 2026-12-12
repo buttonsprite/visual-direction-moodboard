@@ -1,5 +1,18 @@
 # Looking together
 
+## What to collect for one word
+
+Match the reference to a decision. A pitch opening sets the tone for an audience. A game scene can reveal scale and a path through the world. An app screen can show which action stands out. A store promotion shows presentation and offers limited evidence of interaction.
+
+| Feeling | Possible sources | What to look for |
+| --- | --- | --- |
+| Quiet | Ink painting, landscape photography, a dim title slide | Does the pause come from empty space, distance or light? |
+| Clean | Grid typography, geometric wayfinding, line drawing | What establishes hierarchy even with many colors? |
+| Trendy | Contemporary folk illustration, street fashion, brutalist posters | Who might recognize the motifs, styling or type? |
+| Cool or dazzling | Silhouettes, sports photography, synthwave, hard sci-fi | Is the appeal in the stance, speed, light or scale? |
+
+A lone tower can read as quiet because of the space around it, and mysterious because it seems to float. Keep separate notes for each reading. Follow the person's interpretation. If a group misses, keep their word and try another visual clue.
+
 ## Where to look
 
 Start near the person's own reference. A wedding might lead to pictures of Sunday lunch. A reading app might lead to the margin of a well-used paperback. A quiet room might mean sunlight on a table, or a deep blue room after dark. Look for contrasts that change the conversation.
@@ -10,7 +23,7 @@ Use images you can show in the intended context. Link to a source when reuse is 
 
 ## Make the first comparison legible
 
-Look for widely separated approaches to the same assignment. Hold the brief, copy and frame steady when making studies. For a 90-minute riverside walk the number might fill half the frame, or sit quietly below an expanse of mist. For a shoe, compare printed comic dots with a chrome reflection. Lead with the images. Let each project determine its own directions and count.
+Look for widely separated approaches to the same assignment. If later asked to make studies, hold the brief, copy and frame steady. For a 90-minute riverside walk the number might fill half the frame, or sit quietly below an expanse of mist. For a shoe, compare printed comic dots with a chrome reflection. Lead with the images. Let each project determine its own directions and count.
 
 Hide labels and shrink the set. Grayscale can help check what still reads through scale, composition, type and texture. For a reading nook, keep the same space and vary the furniture silhouettes, light and materials. Keep only the traits the person picks. Narrow the search after a choice, then check it on fresh content. Label original studies separately from found references and keep source links.
 

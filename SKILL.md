@@ -1,20 +1,18 @@
 ---
 name: visual-direction-moodboard
-description: Help someone compare contrasting design and art styles using real references and their own reactions. Use for product UI, slides, interiors, weddings, photography or video. For repeatable work, turn chosen references into a style guide with type, sizes, layout, color or materials and lighting.
+description: Collect real visual references for a moodboard. Turn a brief or feeling into keywords, find contrasting works for each, and help someone select details. Use for presentations, games, apps, interiors, weddings, photography and video. A style guide can follow on request.
 ---
 
 # Visual Direction Moodboard
 
-Help people recognize the feeling they want, even when they have no words for it yet. The person chooses what matters. Leave room for the next designer, photographer, or model to decide how to make it.
+Start with what the person is making and how they want it to feel. A memory, a place, a photo or a few words can be enough. Ask only when the answer would materially change the search.
 
-**Start with what you know.** A place, a memory, an existing photo, or “a summer that feels long” is enough. Ask only about a missing detail that would change what you look for. Follow a request for open-ended inspiration without making someone fill out a brief.
+**Listen for keywords.** Preserve their language. Offer a few tentative words if needed. Keep close ideas such as quiet and clean separate until the person connects them. If the person already knows a style, start there. A brief can have just one feeling.
 
-**Give the idea a few different faces.** Find real, viewable work. Follow leads across media and languages when useful. Check the actual images and keep their sources. For an open brief, compare distinct design and art styles on a common subject. Vary composition, typography, imagery, density and material. Hide the labels and shrink the set. Replace near-duplicates that rely on color alone. If someone already has a direction, explore within it. Let the differences decide the size of the collection.
+**Collect existing work for each word.** Search in relevant languages, starting in the medium at hand. Look across media when that opens up a useful contrast. Open the original projects, inspect the actual images and keep sources. A named movement, a visual technique and a feeling are different kinds of clues. Show how a single feeling can come through very different images. Let the work determine the range. Replace near-duplicates that differ only in color. Follow the [reference workflow](references/standard-workflow.md) for examples and source handling.
 
-**Look together.** Show the pictures early. Let people pick, mix, reject everything, or point to one detail. “Just the light” is useful feedback. If choices pull apart, compare interpretations before combining them. Offer an observation when it helps, then follow their reaction. If a choice is ambiguous, ask what they want to take from it. If they delegate, identify your recommendations as your own.
+**Show a first board and pause.** Group by keyword. Include the viewable image when appropriate, the work, creator or platform, source link, medium, a short style description and one visible detail that could explain the feeling. The same image can belong to several words, with a different observation under each. Label templates, store promotions, screenshots and real pages accurately. Disclose gaps. Use short IDs in chat or a [local picker](references/deliverable-templates.md). Leave original studies, finished work and specifications for a later request.
 
-**Hand over the direction.** When the feeling is clear, give them the chosen references with sources and a few lines in their own language. Carry through real constraints and any details they specifically care about. Leave other choices open. If they love the light in a picture, leave the composition open.
+**Follow their choices.** Let the person keep a detail, mix sources, change a word or reject a whole group. Preserve their notes per image and keyword. Collect again where the interpretation missed. Separate your observations from the person's decisions. If they delegate selection, identify your recommendations.
 
-**Match the handoff to the work.** For inspiration alone, the pictures and a short direction are enough. For product UI, decks, interiors or repeatable work, use the [style guide](references/style-guide.md) once a direction is chosen. Give each role a usable value, its purpose, what may change and a way to verify it. Separate confirmed needs from proposed defaults. Test a second screen, slide or material substitution when feasible. Leave full production for an explicit request.
-
-For more examples, see [working with references](references/standard-workflow.md). For a reusable, local gallery, see [gallery and handoff](references/deliverable-templates.md). Images with short IDs in chat work too.
+**Hand off only as far as needed.** A selected board can stand on its own. When asked for a direction, include the chosen images, credits, original wording, constraints and a few lines of intent. Leave unstated decisions open. For an explicit request to make the direction repeatable, use the [style guide](references/style-guide.md) after selection. Distinguish proposed values from confirmed constraints and check a second screen, slide or material when useful.
