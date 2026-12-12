@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Visual Direction Moodboard · Buttonsprite</title>
+<style>
+:root{--paper:#faf8f2;--ink:#242720;--line:#d7d3c6;--accent:#ac371d;--soft:#665f55}
+*{box-sizing:border-box}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",Arial,sans-serif}
+a,button,input,textarea{font:inherit;color:inherit}
+button{background:none;cursor:pointer;padding:0;border:0}
+button:disabled{opacity:.5;cursor:default}
+a{text-decoration:none}
+a:hover,button:not(.pill):hover{color:var(--accent)}
+:focus-visible{outline:3px solid #06777c;outline-offset:3px}
+.wrap{max-width:1380px;width:90%;margin:auto}
+header{position:sticky;top:0;background:var(--paper);z-index:4}
+nav,.brand,.actions,.row,footer,.buttons,figcaption,.tag{display:flex;align-items:center}
+nav,.row,footer,figcaption{justify-content:space-between}
+nav{height:76px;border-bottom:1px solid var(--line);font-size:14px}
+.brand{gap:10px;letter-spacing:-.045em;font-size:21px;font-weight:690}
+.mark{background:#c94425;width:26px;height:26px;border-radius:50%;display:grid;grid-template-columns:repeat(2,4px);gap:4px;place-content:center;transform:rotate(-22deg)}
+.mark i{height:4px;background:var(--paper);border-radius:50%}
+.actions{gap:26px}
+.pill{color:white;background:var(--ink);border-radius:99px;min-height:43px;padding:10px 20px;line-height:1.25;font-weight:550}
+.pill:hover{background:#47483e}
+.pill.on,.accent{background:var(--accent)}
+.pill.on:hover,.accent:hover{background:#8d2e19}
+#topPick{font-variant-numeric:tabular-nums}
+.intro{padding:54px 0 38px}
+.tag{gap:12px;text-transform:uppercase;color:var(--accent);font:600 12px/1.3 ui-monospace,monospace;letter-spacing:.105em}
+.tag:before{content:"";height:1px;width:27px;background:var(--accent)}
+h1,h2,p,figure{margin:0}
+h1{font:400 clamp(40px,5.4vw,84px)/1.13 "Iowan Old Style",Baskerville,Georgia,serif;letter-spacing:-.052em;text-wrap:balance;margin:14px 0 17px}
+html[lang=zh-CN] h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:clamp(38px,4.75vw,76px);font-weight:650;letter-spacing:-.025em}
+.intro p{font-size:17px;color:var(--soft);max-width:60em}
+#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
+figure{position:relative;break-inside:avoid}
+.photo{display:block;position:relative;aspect-ratio:1.43;width:100%;background:#e8e3d9;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo:hover img{opacity:.93}
+.pick{position:absolute;top:13px;right:13px;display:grid;place-items:center;color:var(--ink);width:40px;height:40px;background:var(--paper);border-radius:50%;box-shadow:0 2px 10px #1f281e20;transition:background .15s}
+.pick[aria-pressed=true]{background:var(--accent);color:white!important}
+.chosen .photo:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px var(--accent);pointer-events:none}
+figcaption{padding:13px 0 0;gap:10px;font-size:17px;font-weight:550;letter-spacing:-.014em}
+small{font:12px/1.5 ui-monospace,monospace;color:var(--accent);margin-right:10px;vertical-align:2px}
+.source{display:inline-block;font-size:12px;letter-spacing:.01em;font-weight:400;color:var(--soft);text-decoration:underline;text-underline-offset:3px;margin-top:5px}
+.end{margin:45px 0;display:flex;gap:20px;align-items:center;justify-content:space-between}
+.end p,footer{font-size:14px;color:var(--soft)}
+footer{padding:23px 0 38px;border-top:1px solid var(--line);gap:18px}
+footer a{color:var(--accent);font-weight:600}
+dialog{border:0;padding:0;color:inherit;background:var(--paper);width:min(94vw,900px);max-width:96vw;max-height:94svh;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(20,21,18,.76)}
+body:has(dialog[open]){overflow:hidden}
+.bar{padding:14px 22px;position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar strong{font-weight:600}
+.close{display:grid;place-items:center;font-size:29px;width:38px;height:38px;line-height:1}
+#large{width:100%;display:block;max-height:57svh;object-fit:contain;background:#eae6dc}
+#light .bottom{padding:16px 22px;gap:16px}
+#light .bottom .pill{flex:none}
+#light .source{font-size:13px}
+#arrows{display:flex;align-items:center;gap:13px}
+.arrow{font-size:22px;min-width:33px;min-height:38px}
+#board{width:min(95vw,940px)}
+.content{padding:22px}
+#brief{background:none;border:none;border-bottom:1px solid var(--line);font-size:21px;padding:7px 0;width:100%;margin:2px 0 19px;font-family:inherit;border-radius:0}
+#list{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.item{break-inside:avoid}
+.item img{display:block;width:100%;height:204px;object-fit:contain;background:#ece9e0}
+.item .row{margin:8px 0;gap:10px;font-size:15px}
+.remove{font-size:13px;color:var(--accent);white-space:nowrap}
+textarea{border:1px solid #d1cec4;background:#fffef9;padding:10px 12px;width:100%;font-size:16px;resize:vertical;border-radius:4px}
+.buttons{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;padding:15px 22px;position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);font-size:14px}
+#copyStatus{margin-right:auto;color:var(--accent);font-size:14px}
+#hand{display:none}
+[hidden]{display:none!important}
+@media(max-width:930px){
+#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 18px}
+.actions{gap:20px}figcaption{font-size:16px}.intro{padding:40px 0 30px}
+}
+@media(max-width:620px){
+.wrap{width:91%}nav{height:60px;font-size:13px}.brand{font-size:17px;gap:6px}.mark{width:21px;height:21px;gap:3px;grid-template-columns:repeat(2,3px)}.mark i{height:3px}.actions{gap:14px}
+nav .repo{display:none}nav .pill{min-height:38px;padding:8px 13px}.intro{padding:30px 0 24px}
+h1{font-size:clamp(36px,9.4vw,50px)}html[lang=zh-CN] h1{font-size:clamp(30px,8.1vw,42px);line-height:1.22;letter-spacing:-.045em}
+.tag{font-size:10px}.intro p{font-size:14px}
+#gallery{gap:22px 12px}figcaption{font-size:14px;line-height:1.35;padding-top:9px}small{font-size:10px;margin-right:5px}
+.pick{top:7px;right:7px;width:34px;height:34px}.photo{aspect-ratio:1.05}
+.source{font-size:11px}.end,footer{align-items:flex-start;flex-direction:column;margin:26px 0 0}.end p,footer{font-size:13px}
+.content,.bar,#light .bottom,.buttons{padding:12px 14px}#list{grid-template-columns:1fr}.buttons{justify-content:space-between;gap:10px}
+#copyStatus:empty{display:none}#copyStatus{flex-basis:100%}
+#brief{font-size:16px}#light .bottom{flex-wrap:wrap}.bar{font-size:14px}
+}
+@media print{
+body:has(#board[open])>*:not(#board),#board button,#board textarea,#board .buttons,#brief,#copyHelp,dialog::backdrop{display:none!important}
+body:has(#board[open]){overflow:visible}#board[open]{display:block;position:static;inset:auto;width:100%;max-width:none;max-height:none;overflow:visible}
+#board .bar{position:static}#hand{display:block;font-size:19px;margin-bottom:15px}#list{grid-template-columns:1fr 1fr}.item img{height:170px}.printNote{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere}.source{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="https://github.com/buttonsprite/visual-direction-moodboard" target="_blank" rel="noopener"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Buttonsprite</a>
+<div class="actions"><a class="repo" href="https://github.com/buttonsprite/visual-direction-moodboard" target="_blank" rel="noopener">GitHub ↗</a><button id="lang"></button><button class="pill" id="topPick"></button></div></nav></header>
+<main class="wrap">
+<div class="intro"><div class="tag">Visual Direction Moodboard</div><h1></h1><p id="hint"></p></div>
+<div id="gallery"></div>
+<div class="end"><p id="privacy"></p><button class="pill" id="open"></button></div>
+<footer><span id="credit"></span><a href="https://github.com/buttonsprite/visual-direction-moodboard" target="_blank" rel="noopener" id="repo"></a></footer>
+</main>
+<dialog id="light" aria-labelledby="current"><div class="row bar"><div id="arrows"><button class="arrow" id="prev">←</button><strong id="current"></strong><button class="arrow" id="next">→</button></div><button class="close">×</button></div><img id="large" alt=""><div class="bottom row"><div><strong id="title"></strong><br><a id="origin" class="source" target="_blank" rel="noopener"></a></div><button id="pickLarge" class="pill"></button></div></dialog>
+<dialog id="board" aria-labelledby="boardTitle"><div class="row bar"><strong id="boardTitle"></strong><button class="close">×</button></div>
+<div class="content"><input id="brief"><p id="hand"></p><div id="list"></div><p id="copyHelp"></p><textarea id="manual" readonly rows="6" hidden></textarea></div>
+<div class="buttons"><span id="copyStatus" role="status"></span><button id="print"></button><button class="pill accent" id="copy"></button></div></dialog>
+<script id="works" type="application/json">__BOARD_DATA__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('works').textContent), images=data.images;
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const key='direction-__BOARD_KEY__', params=new URLSearchParams(location.search);
+let language=(params.get('lang')||navigator.language).startsWith('zh')?1:0, active=0, available=true;
+let state={picks:[],notes:{},brief:''};
+try{
+ const previous=JSON.parse(localStorage.getItem(key));
+ if(previous&&Array.isArray(previous.picks)&&previous.notes&&typeof previous.brief==='string'){
+   state=previous;state.picks=state.picks.filter(i=>Number.isInteger(i)&&images[i]);
+ }
+}catch{available=false}
+const t=(en,zh)=>language?zh:en;
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{available=false}
+ privacy()
+}
+function privacy(){
+ $('#privacy').textContent=available?t('Selections stay in this browser. Copy your notes or print a PDF to share.','选图和笔记留在这个浏览器里。可以复制文字，或打印成 PDF 分享。'):t('Storage is unavailable. Copy your notes before closing.','当前浏览器无法保存，关闭前请复制选图记录。')
+}
+function el(tag,cls,text){
+ const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e
+}
+function source(d,full){
+ const a=el('a','source',(full?d.credit[language]:d.credit[language].split(' · ')[0])+' ↗');
+ a.href=d.source;a.target='_blank';a.rel='noopener';return a
+}
+function photo(d){const img=el('img');img.src=d.image;img.alt=d.caption[language];return img}
+function mark(i){return state.picks.includes(i)}
+function sync(){
+ const n=state.picks.length;
+ $('#topPick').textContent=t('My board','我的情绪板')+'  ·  '+n;
+ $('#topPick').classList.toggle('on',n>0);
+ $('#open').textContent=t('View my board','看我的情绪板')+'  ·  '+n;
+ $$('#gallery figure').forEach((card,i)=>{
+  const b=card.querySelector('.pick'), picked=mark(i);
+  card.classList.toggle('chosen',picked);b.setAttribute('aria-pressed',String(picked));
+  b.setAttribute('aria-label',(picked?t('Remove ','移除 '):t('Select ','选中 '))+images[i].caption[language]);
+  b.innerHTML='<svg width="21" height="21" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="'+(picked?'M4 11l5 5 9-10':'M4 11h14M11 4v14')+'"/></svg>';
+ });
+ $('#pickLarge').textContent=mark(active)?t('✓ On my board','✓ 已选中'):t('+ Add to board','＋ 选这张');
+ $('#pickLarge').classList.toggle('on',mark(active))
+}
+function toggle(i){
+ state.picks=mark(i)?state.picks.filter(k=>k!==i):[...state.picks,i];save();sync()
+}
+function inspect(i){
+ active=(i+images.length)%images.length;const d=images[active];
+ $('#large').src=d.image;$('#large').alt=d.caption[language];$('#title').textContent=d.caption[language];
+ $('#current').textContent=(active+1)+' / '+images.length;
+ $('#origin').textContent=d.credit[language]+' ↗';$('#origin').href=d.source;
+ sync();if(!$('#light').open)$('#light').showModal()
+}
+function render(){
+ document.documentElement.lang=t('en','zh-CN');document.title=data.title[language]+' · Buttonsprite';
+ $('#lang').textContent=t('中文','English');$('h1').textContent=data.title[language];
+ $('#hint').textContent=t('Tap + on the images you like. Open My board to say what caught your eye.','点 ＋ 选图，点图片放大。打开「我的情绪板」，写下你想留下的细节。');
+ $('#credit').textContent=t('Images link to their original collections.','点击作者名可查看作品出处。');
+ $('#repo').textContent=t('Get the open-source skill on GitHub ↗','在 GitHub 获取开源 Skill ↗');
+ $('#gallery').replaceChildren();
+ images.forEach((d,i)=>{
+  const card=el('figure'), zoom=el('button','photo'), b=el('button','pick'),caption=el('figcaption'),label=el('div');
+  zoom.append(photo(d));zoom.onclick=()=>inspect(i);b.onclick=()=>toggle(i);
+  label.append(el('small','',d.id),document.createTextNode(d.caption[language]));caption.append(label);
+  card.append(zoom,b,caption,source(d,false));$('#gallery').append(card);
+ });
+ $$('.close').forEach(b=>{b.setAttribute('aria-label',t('Close','关闭'));b.onclick=()=>b.closest('dialog').close()});
+ $('#prev').setAttribute('aria-label',t('Previous','上一张'));$('#next').setAttribute('aria-label',t('Next','下一张'));
+ $('#brief').setAttribute('aria-label',t('Project','项目'));$('#copy').textContent=t('Copy direction','复制给创作者');
+ $('#print').textContent=t('Print / PDF','打印 / PDF');privacy();sync()
+}
+function board(){
+ $('#copyStatus').textContent='';$('#manual').hidden=true;const n=state.picks.length;
+ $('#boardTitle').textContent=t('My moodboard','我的情绪板')+'  ·  '+n;
+ $('#brief').value=state.brief||data.brief[language];$('#hand').textContent=$('#brief').value;
+ $('#list').replaceChildren();$('#copyHelp').textContent=n?'':t('Choose + on a picture to start your board.','回到图库，点图片上的 ＋ 就能收进来。');
+ $('#print').disabled=$('#copy').disabled=!n;
+ for(const i of state.picks){
+  const d=images[i],box=el('section','item'),line=el('div','row'),b=el('button','remove',t('Remove','移除'));
+  const note=el('textarea'), print=el('p','printNote');print.hidden=true;
+  note.placeholder=t('What would you keep? Just the light, perhaps.','最想留下哪一点？只喜欢光也可以。');
+  note.setAttribute('aria-label',d.id+' '+note.placeholder);note.value=state.notes[i]||'';print.textContent=note.value;
+  note.oninput=()=>{state.notes[i]=note.value;print.textContent=note.value;save();changed()};
+  b.onclick=()=>{toggle(i);board()};
+  line.append(el('strong','',d.id+'   '+d.caption[language]),b);
+  box.append(photo(d),line,note,print,source(d,true));$('#list').append(box)
+ }
+ if(!$('#board').open)$('#board').showModal()
+}
+function changed(){$('#manual').hidden=true;$('#copyStatus').textContent=''}
+function brief(){
+ return [$('#brief').value,t('These are the references I picked.','这些是我选的参考。'),
+ ...state.picks.map(i=>{const d=images[i];return [d.id+' · '+d.credit[language],state.notes[i],d.source].filter(Boolean).join('\n')}),
+ t('Use these as a starting point. Leave the execution open.','参考这些感觉，具体怎么做留给你发挥。')].join('\n\n')
+}
+$('#brief').oninput=()=>{state.brief=$('#brief').value;$('#hand').textContent=state.brief;save();changed()};
+$('#lang').onclick=()=>{language=1-language;render()};
+$('#print').onclick=()=>window.print();
+$('#copy').onclick=async()=>{
+ const text=brief();try{await navigator.clipboard.writeText(text);$('#copyStatus').textContent=t('Copied','已复制')}
+ catch{const field=$('#manual');field.hidden=false;field.value=text;field.focus();field.select();$('#copyStatus').textContent=t('Select and copy the text below.','请手动复制已选中的文字。')}
+};
+$('#prev').onclick=()=>inspect(active-1);$('#next').onclick=()=>inspect(active+1);
+$('#light').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')inspect(active+(e.key==='ArrowRight'?1:-1))};
+$('#pickLarge').onclick=()=>toggle(active);$('#open').onclick=$('#topPick').onclick=board;
+render();
+</script>
+</body></html>
