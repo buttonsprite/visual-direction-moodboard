@@ -13,3 +13,11 @@ The gallery links to `work.html`. Select UI, PowerPoint or interiors to view a p
 The link back to the gallery passes `for=ui`, `for=ppt` or `for=room`. This selects a starting brief and output type for that example. Each example has its own local picks, notes and edited brief. The original summer board keeps its existing storage key. The example links use relative paths and work inside the extracted offline examples.
 
 The board's output menu changes the text sent to the clipboard. Choose the brief to share only the selected references and notes. Choose a work type to append a request for a tailored guide. Paste the result into an agent. The static gallery does not call a model. Changing this menu does not change the PDF, saved picks or notes.
+
+## Six directions for one brief
+
+The separate `styles.html` comparison uses the same riverside route in six slide covers and six mobile screen studies. Slide covers are the initial view. The hash `#ui` switches to the mobile studies. The language is Chinese by default, with English via `?lang=en` or the toggle. These are static visual studies. The pictured app controls are illustrative. The existing gallery and work pages keep their original entry points.
+
+A visitor can hide the labels on the comparison wall, toggle grayscale, enlarge a study, compare a selection and mark individual traits. Selection is shared between the two formats. Selecting a trait adds its study. Removing a study excludes its notes and choices from exports but retains them for reselection. Project text, individual notes, traits and picks use browser storage when available. The board names the studies for handoff, even after a blind comparison. Its text and Markdown contain selected preferences and a request for an agent. The separate example guides contain proposed sizes and checks. Print to PDF pairs each selected slide with the mobile study and the visitor’s notes in color. There is no model call or analytics. The reading link opens Mew Design.
+
+The four illustrations are original AI studies. Their [prompts](../directions/prompts.md) are separate from the historical style reference. Two compositions are built from typography and vector shapes. All illustrations, styles and scripts can be embedded into a standalone local copy for offline use.

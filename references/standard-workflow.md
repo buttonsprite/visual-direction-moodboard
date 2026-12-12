@@ -8,6 +8,12 @@ Use original sources when possible. Open full projects and verify that the image
 
 Use images you can show in the intended context. Link to a source when reuse is uncertain. Keep personal photos and private details out of public searches and shared examples.
 
+## Make the first comparison legible
+
+Look for widely separated approaches to the same assignment. Hold the brief, copy and frame steady when making studies. For a 90-minute riverside walk the number might fill half the frame, or sit quietly below an expanse of mist. For a shoe, compare printed comic dots with a chrome reflection. Lead with the images. Let each project determine its own directions and count.
+
+Hide labels and shrink the set. Grayscale can help check what still reads through scale, composition, type and texture. For a reading nook, keep the same space and vary the furniture silhouettes, light and materials. Keep only the traits the person picks. Narrow the search after a choice, then check it on fresh content. Label original studies separately from found references and keep source links.
+
 ## What to ask
 
 | Someone says | A useful next move |

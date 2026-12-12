@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>半日散步 · 六种视觉方向</title>
+<link rel="stylesheet" href="directions/gallery.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="mark" href="#top"><i aria-hidden="true">⠿</i>Buttonsprite</a>
+<nav><button id="language"></button><button id="open" class="solid"></button></nav>
+</div></header>
+<main id="top">
+<div class="lead"><h1></h1><div class="switch" id="view"></div></div>
+<div class="controls"><p id="intro"></p><div id="toggles">
+<button id="names" aria-pressed="false"></button><button id="gray" aria-pressed="false"></button><button id="only" aria-pressed="false"></button>
+</div></div>
+<section id="wall"></section>
+<footer><span id="credit"></span><a id="reference" rel="noreferrer" href="https://docs.mew.design/zh/blog/graphic-design-style/" target="_blank"></a></footer>
+</main>
+<dialog id="focus">
+<div class="bar tools"><nav><button id="prev">←</button><strong id="position"></strong><button id="next">→</button></nav><div class="switch" id="media"></div><button class="close">×</button></div>
+<div class="spread"><div class="preview"><div class="pic" id="large"></div></div><div class="side">
+<h2 id="direction"></h2><p id="reason"></p>
+<div class="choices" id="chips"></div><button id="pick" class="solid"></button>
+<details id="rules"><summary></summary><div id="guide"></div><button id="get" class="lined"></button></details>
+</div></div>
+</dialog>
+<dialog id="notes">
+<div class="bar tools"><h2 id="mine"></h2><button class="close">×</button></div>
+<div class="sheet"><label id="project" for="brief"></label><input id="brief" maxlength="240"><section id="pins"></section>
+<div id="out"><label id="send" for="target"></label><select id="target"><option value="idea"></option><option value="ui"></option><option value="deck"></option><option value="both"></option></select>
+<div class="buttons"><button id="copy" class="solid"></button><button class="lined" id="save"></button><button id="print" class="lined"></button><button id="compare"></button></div>
+<textarea id="manual" readonly hidden></textarea><p id="status" role="status"></p></div></div>
+</dialog>
+<div id="printed"></div>
+<script src="directions/art.js"></script>
+<script src="directions/data.js"></script>
+<script src="directions/gallery.js"></script>
+</body></html>
