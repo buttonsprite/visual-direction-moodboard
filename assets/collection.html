@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>找参考 · 情绪板</title>
 <style>
 :root{--bg:#faf9f6;--ink:#242321;--muted:#716e66;--line:#dfddd6;--red:#b73520;--pink:#fbe6de}
@@ -127,11 +127,79 @@ body:has(dialog[open]){overflow:hidden}
  #paper img{max-width:100%;max-height:62mm;object-fit:contain}#paper figure img:nth-last-child(2),#paper figure img+img{max-width:49%}
  #paper a{display:block;font-size:9pt;color:#555}#paper p{font-size:10pt;white-space:pre-wrap}
 }
+.editorial{--bg:#fbfaf8;--ink:#1d1c1a;--muted:#716e67;--pink:#f5e7dc}
+.editorial .page{width:min(91%,1280px)}
+.editorial .bar{min-height:68px}
+.editorial .intro{padding:24px 0 18px}
+.editorial .intro .line{margin-top:15px;gap:15px}
+.editorial .opts{gap:8px}
+.editorial .chip{background:none;font-size:15px;min-width:70px;padding:7px 16px}
+.editorial .chip.selected{background:var(--ink);color:#fff;font-weight:500}
+.editorial .chip.selected:before{content:none}
+.editorial .switch{background:transparent;padding:0;gap:5px}
+.editorial .switch button{min-width:0;padding:4px 13px;font-size:14px;border-radius:5px}
+.editorial .switch .on{color:#ac371c;background:var(--pink);box-shadow:none}
+.editorial .block{padding:25px 0 33px}
+.editorial .block+.block{border-top:0;padding-top:4px}
+.editorial .word h2{font-size:30px;letter-spacing:.02em}
+.editorial .word i{font-size:22px;color:#837c70}
+.editorial .word b{font-size:12px}
+.editorial .word .sub{font-size:14px}
+.editorial .heading{margin-bottom:16px}
+.editorial .more{color:var(--muted);font-size:13px;font-weight:400}
+.editorial .more:hover{color:var(--red)}
+.spread{display:grid;width:100%;gap:9px;aspect-ratio:var(--shape);grid-template-columns:var(--cols);grid-template-rows:minmax(0,1fr)}
+.stack{grid-template-rows:var(--rows)}
+.stack .tile:nth-child(-n+2){grid-row:1/3}
+.tile{position:relative;background:#eeeae5;min-width:0;min-height:0;overflow:hidden;border-radius:4px}
+.art,.art img{width:100%;height:100%;display:block}
+.art img{object-fit:cover}
+.tile .save{position:absolute;top:12px;right:12px;width:31px;height:31px;background:#fffefbea;color:#262522;border:none;box-shadow:0 1px 5px #0001;font-size:0;padding:0}
+.tile .save:after{content:'+';display:block;line-height:30px;font-weight:400;font-size:21px}
+.tile .save.saved{color:white;background:#bc432b}
+.tile .save.saved:after{content:'✓';font-size:16px}
+.tile .save:hover{transform:scale(1.06)}
+.tile button:focus-visible{outline-offset:-3px}
+.byline{position:absolute;bottom:0;left:0;background:linear-gradient(transparent,#0009);color:white;width:100%;font-size:13px;padding:40px 15px 12px;text-align:left;opacity:0;transition:opacity .18s}
+.tile:hover .byline,.tile:focus-within .byline{opacity:1}
+.editorial .frame{background:#f1efe9;aspect-ratio:1.55;border-radius:4px}
+.editorial .frame.pair{aspect-ratio:1.05}
+.editorial .card:not(.tile) p{font-size:14px;max-width:36em}
+.editorial .detail figure{height:min(65vh,600px)}
+.editorial dialog{width:min(95%,1180px)}
+@media(max-width:1120px){
+ .editorial .chip{min-width:0;padding:7px 13px;font-size:14px}
+ .editorial .opts{gap:6px}
+}
+@media(max-width:760px){
+ .editorial .bar{min-height:58px}.editorial .intro{padding:14px 0}
+ .editorial .intro .line{gap:6px;margin-top:12px}
+ .editorial .chip{padding:6px 10px;font-size:13px}.editorial .opts{gap:5px}
+ .editorial .switch{gap:3px}.editorial .switch button{padding:5px 9px;font-size:13px}
+ .editorial .word .sub{font-size:13px}.editorial .word i{font-size:17px}
+ .editorial .word h2{font-size:24px}.editorial .more{font-size:12px}.editorial .word i{max-width:46%}.editorial .word h2{max-width:calc(100% - 130px)}
+ .editorial .block{padding:20px 0 25px}.editorial .heading{margin-bottom:12px}
+ .editorial .detail figure{height:auto}.editorial .detail figure img{max-height:45vh}
+ .spread{gap:5px}.tile .save{top:7px;right:7px;width:27px;height:27px}.tile .save:after{line-height:27px;font-size:19px}
+ .tile .byline{display:none}
+}
+@media(max-width:620px){
+ .spread{aspect-ratio:.96;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+ .stack{aspect-ratio:.79;grid-template-columns:40fr 60fr;grid-template-rows:2.05fr 1fr 1fr}
+ .stack .tile:nth-child(1){grid-row:1;grid-column:1/3}
+ .stack .tile:nth-child(2){grid-row:2/4;grid-column:1}
+ .strip .art img{object-fit:contain}
+ .editorial .line .under{font-size:12px}
+}
+@media(max-width:370px){
+ .editorial .switch button{padding:5px 6px}.editorial .intro .line{gap:3px}
+ .editorial .line .under{font-size:11px}
+}
 </style></head>
 <body>
 <header><div class="page bar"><div class="brand"><span class="mark"></span>情绪板<em>Moodboard</em></div><nav id="nav" aria-label="主菜单"></nav></div></header>
 <main id="main" class="page"></main>
-<footer class="page">图像版权归原作者或权利人所有，仅供个人选图参考。点击作品名查看出处。<span id="storage"></span></footer>
+<footer class="page">图像版权归原作者或权利人所有，仅供个人选图参考。点图可查看画面细节与出处。<span id="storage"></span></footer>
 <dialog id="box" aria-label="参考详情"></dialog>
 <div id="notice" role="status"></div><div id="paper"></div>
 <script type="application/json" id="data">__COLLECTION_DATA__</script>
@@ -140,6 +208,18 @@ body:has(dialog[open]){overflow:hidden}
 const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
 $('data').remove();
 const {tasks,words,items}=data;
+const crossMedium=words.some(w=>w.inspiration?.length);
+const media=[...new Set(items.map(i=>i.task))];
+if(crossMedium){
+ document.body.classList.add('editorial');
+ // One URL per local image avoids copying its bytes into every caption and view.
+ for(const i of items)for(const field of ['file','also']){
+  if(!i[field])continue;
+  const [prefix,base64]=i[field].split(',');
+  const buffer=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+  i[field]=URL.createObjectURL(new Blob([buffer],{type:prefix.slice(5,-7)}));
+ }
+}
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId=new Map(items.map(i=>[i.id,i])), byName=new Map(words.map(w=>[w.name,w]));
 const storageKey='moodboard:collection:'+data.collection;
@@ -150,7 +230,7 @@ try{const old=JSON.parse(localStorage.getItem(storageKey));if(old&&old.selected?
 }}catch{warn()}
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{warn()}}
 let mode='find',expanded=new Set(),q='',taskFilter='',language='',wordFilter='',target='',focused=null,timer;
-const task=()=>tasks[state.task], active=()=>state.selected[state.task];
+const task=()=>tasks[state.task], active=()=>state.selected[crossMedium?0:state.task];
 const names=()=>[...words.map(w=>w.name),...state.extras];
 const entry=(id,m)=>state.entries.find(p=>p.id===id&&p.word===m);
 const picked=()=>state.entries.filter(p=>p.kept);
@@ -173,8 +253,10 @@ function nav(){
  cmd(v,l,(v==='board'?'pill dark ':'')+(mode===v?'on':''),mode===v?'aria-current="page"':'')).join('');
 }
 function matches(w){
- const ids=byName.get(w)?.order?.[task().name]||[];
- const extra=items.filter(i=>i.task===task().name&&!ids.includes(i.id)&&(i.moods.includes(w)||entry(i.id,w)?.kept));
+ const word=byName.get(w), examples=word?.order?.[task().name]||[];
+ const shared=word?.inspiration||[];
+ const ids=shared.length?[...shared.slice(0,3),...examples,...shared.slice(3)]:examples;
+ const extra=items.filter(i=>(crossMedium||i.task===task().name)&&!ids.includes(i.id)&&(i.moods.includes(w)||entry(i.id,w)?.kept));
  return [...ids.map(id=>byId.get(id)),...extra];
 }
 function images(i){return '<img alt="'+esc(i.title+' · '+i.style)+'" src="'+i.file+'">'+(i.also?'<img alt="'+esc(i.title)+' · 同项目对照图" src="'+i.also+'">':'')}
@@ -194,16 +276,38 @@ function original(w){
  const values=(state.originals||[]).filter(r=>r.word===w).map(r=>r.raw);
  return values.length?w+'（'+values.join('、')+'）':w;
 }
+function tile(i,w){
+ const a=attrs(i.id,w);
+ const label=esc(i.title+' · '+i.kind);
+ const open=cmd('open',images(i)+'<span class="byline">'+label+'</span>','art',a+' aria-label="放大 '+label+'"');
+ return '<article class="card tile"'+a+'>'+open+pickButton(i,w)+'</article>';
+}
+function contactSheet(list,w){
+ const ratios=list.map(i=>Math.max(.45,Math.min(2.5,Number(i.ratio)||1.5)));
+ const [a,b,c,d]=ratios,stack=c>1.1&&d>1.1;
+ const cols=stack?[a,b,1/(1/c+1/d)]:ratios;
+ const width=cols.reduce((sum,n)=>sum+n,0);
+ const chart='--shape:'+width+';--cols:'+cols.map(n=>n+'fr').join(' ')+';--rows:'+d+'fr '+c+'fr';
+ return '<div class="spread '+(stack?'stack':'strip')+'" style="'+chart+'">'+list.map(i=>tile(i,w)).join('')+'</div>';
+}
 function section(w,j,chosen){
  const word=byName.get(w),all=chosen||matches(w),full=expanded.has(w)||!!chosen;
  const title='<div class="word"><b>'+String(j+1).padStart(2,'0')+'</b><h2>'+esc(original(w))+'</h2><i>'+esc(word?.en)+'</i><span class="sub">'+esc(chosen?chosen.length+' 个参考':word?.hint)+'</span></div>';
- const toggle=all.length>3&&!chosen?cmd('expand',full?'收起 ↑':'查看全部 '+all.length+' 个 ↓','more',arg('word',w)+' aria-expanded="'+full+'"'):'';
- const body=all.length?'<div class="grid">'+(full?all:all.slice(0,3)).map(i=>card(i,w)).join('')+'</div>':
+ const spread=!chosen&&word?.inspiration?.length&&all.length>=4;
+ const toggle=all.length>3&&!chosen?cmd('expand',full?'收起 ↑':(spread?'展开全部 ':'查看全部 ')+all.length+' 张 ↓','more',arg('word',w)+' aria-expanded="'+full+'"'):'';
+ const body=spread&&!full?contactSheet(all.slice(0,4),w):all.length?'<div class="grid">'+(full?all:all.slice(0,3)).map(i=>card(i,w)).join('')+'</div>':
  '<div class="empty"><p>还没收录「'+esc(w)+'」的参考。可以从其他作品里挑，也可以带着这个词继续找。</p><div class="tools">'+cmd('browse','从作品库挑图','pill',arg('word',w))+cmd('request','复制找图需求','pill',arg('word',w))+'</div></div>';
  return '<section class="block"'+arg('group',w)+'><div class="heading">'+title+toggle+'</div>'+body+'</section>';
 }
 function find(){
  const chips=names().map(w=>cmd('word',esc(w),'chip'+(active().includes(w)?' selected':''),arg('word',w)+' aria-pressed="'+active().includes(w)+'"')).join('');
+ if(crossMedium){
+  const scenes=tasks.map((t,j)=>cmd('task',esc(t.name),j===state.task?'on':'',
+   arg('index',j)+' aria-pressed="'+(j===state.task)+'" title="'+esc(media.includes(t.name)?'穿插与 '+t.name+' 相关的参考':'只看跨媒介的氛围参考')+'"')).join('');
+  const input='<form id="add"><input id="custom" maxlength="48" aria-label="添加关键词" placeholder="自己写…" autocomplete="off"><button aria-label="添加">＋</button></form>';
+  return '<div class="intro"><div class="opts">'+chips+input+'</div><div class="line"><span class="sub">穿插案例</span><div class="switch">'+scenes+'</div>'+cmd('project',state.brief?'编辑找图需求 ↗':'写下找图需求 ↗','under end')+'</div></div>'+
+   (active().map((w,j)=>section(w,j)).join('')||'<div class="block"><div class="empty">点一个感觉，或写下自己的词。</div></div>');
+ }
  return '<div class="intro"><div class="line"><span class="label">我在做</span><div class="switch">'+tasks.map((t,j)=>cmd('task',esc(t.name),j===state.task?'on':'',arg('index',j)+' aria-pressed="'+(j===state.task)+'"')).join('')+'</div><span class="sub">'+esc(task().hint)+'</span>'+cmd('project',state.brief?'编辑找图需求 ↗':'写下找图需求 ↗','under end')+'</div>'+
  '<div class="line"><span class="label">想传达</span><div class="opts">'+chips+'<form id="add"><input id="custom" maxlength="48" aria-label="添加关键词" placeholder="自己写…" autocomplete="off"><button aria-label="添加">＋</button></form></div></div></div>'+
  (active().map((w,j)=>section(w,j)).join('')||'<div class="block"><div class="empty">选一个感觉，或写下你自己的词。</div></div>');
@@ -213,8 +317,8 @@ function library(){
  const languages=[...new Set(items.map(i=>i.language))];
  return '<section class="block"><div class="heading"><h1>作品库</h1><label>收进 <select id="target">'+options(names(),target)+'</select></label></div>'+
  '<div class="filters"><input class="search" id="query" value="'+esc(q)+'" placeholder="搜作品、设计语言、作者或画面细节" aria-label="搜索作品">'+
- '<select id="medium" aria-label="工作场景">'+opt('','全部场景',taskFilter)+options(tasks.map(t=>t.name),taskFilter)+'</select>'+
- '<select id="region" aria-label="语境">'+opt('','中英语境',language)+options(languages,language)+'</select>'+
+ '<select id="medium" aria-label="媒介">'+opt('','全部媒介',taskFilter)+media.map(m=>opt(m,crossMedium&&m==='PPT'?'演示与标题参考':m,taskFilter)).join('')+'</select>'+
+ (crossMedium?'':'<select id="region" aria-label="语境">'+opt('','中英语境',language)+options(languages,language)+'</select>')+
  '<select id="mood" aria-label="按感觉筛选">'+opt('','全部感觉',wordFilter)+options(names(),wordFilter)+'</select>'+cmd('reset','重置','under')+'</div>'+
  '<div id="results"></div></section>';
 }
@@ -250,7 +354,7 @@ function noteText(){
   rows.push('## '+original(w));
   for(const p of list){
    const i=byId.get(p.id);
-   rows.push('- '+i.title+' · '+i.task+' · '+i.style,'  '+i.kind+' / '+i.credit,'  '+i.source,'  画面观察｜'+reason(i,w));
+   rows.push('- '+i.id+' · '+i.title+' · '+i.style,'  '+i.kind+' / '+i.credit,'  '+i.source,'  画面观察｜'+reason(i,w));
    if(p.note.trim())rows.push('  我的标注｜'+p.note.trim().replace(/\n/g,'\n  '));
   }
   rows.push('');
@@ -259,13 +363,13 @@ function noteText(){
 }
 function requestText(w){
  const list=w?[w]:[...new Set(mode==='board'&&picked().length?picked().map(p=>p.word):active())];
- return (mode==='board'?'我在为这个项目收集参考。':'我在做'+task().name+'。')+(state.brief?'\n'+state.brief:'')+'\n'+(list.length?'想传达「'+list.map(original).join('」「')+'」。':'请从我的描述里提取几个感觉词。')+
- '\n请按每个词分别收集真实作品，找几种一眼能看出差异的表达。打开原作核对图片，标出作品名、作者或来源和链接，指出画面中什么细节带来了这种感觉。没有合适的就留空。先给我看参考图，等我选好再讨论制作。'+(picked().length?'\n\n这些是我已经收下的图和标注，请沿着喜欢的细节继续找，避免重复。\n'+noteText():'');
+ return (mode==='board'||!media.includes(task().name)?'我在为这个项目收集参考。':'我在做'+task().name+'。')+(state.brief?'\n'+state.brief:'')+'\n'+(list.length?'想传达「'+list.map(original).join('」「')+'」。':'请从我的描述里提取几个感觉词。')+
+ '\n请按每个词先找真正让人产生这种感觉的画面。可以跨题材、跨媒介找，留几种一眼能看出差异的表达。碰到气质贴切的同类项目再穿插进来，不必凑数。打开原作核对图片，标出作品名、作者或来源和链接，指出画面中什么细节带来了这种感觉。没有合适的就留空。先给我看参考图，等我选好再讨论制作。'+(picked().length?'\n\n这些是我已经收下的图和标注，请沿着喜欢的细节继续找，避免重复。\n'+noteText():'');
 }
 function printBoard(){
  $('paper').innerHTML='<h1>我的情绪板</h1><p>'+esc(state.brief)+'</p>'+group(picked()).map(([w,list])=>'<section><h2>'+esc(original(w))+'</h2>'+list.map(p=>{
   const i=byId.get(p.id);
-  return '<article><figure>'+images(i)+'</figure><div><h3>'+esc(i.title)+' · '+esc(i.style)+'</h3><small>'+esc(i.task+' · '+i.kind+' · '+i.credit)+'</small><p>'+esc(reason(i,w))+'</p>'+(p.note.trim()?'<p><b>我的标注</b>　'+esc(p.note)+'</p>':'')+link(i.source,i.source)+'</div></article>';
+  return '<article><figure>'+images(i)+'</figure><div><h3>'+esc(i.title)+' · '+esc(i.style)+'</h3><small>'+esc([...new Set([i.id,i.kind,i.credit])].join(' · '))+'</small><p>'+esc(reason(i,w))+'</p>'+(p.note.trim()?'<p><b>我的标注</b>　'+esc(p.note)+'</p>':'')+link(i.source,i.source)+'</div></article>';
  }).join('')+'</section>').join('');
 }
 async function copy(text){
@@ -283,14 +387,14 @@ function show(html){
  $('box').innerHTML=html;if(!$('box').open)$('box').showModal();
 }
 function project(){
- show('<div class="heading"><h2>这次要找什么？</h2>'+xbtn+'</div><p>给「'+esc(task().name)+'」找参考 · '+esc(active().join(' / '))+'</p>'+
+ show('<div class="heading"><h2>这次要找什么？</h2>'+xbtn+'</div><p>'+esc([media.includes(task().name)?task().name:'自由看图', ...active()].join(' / '))+'</p>'+
  '<textarea id="brief" rows="3" aria-label="项目说明" placeholder="比如，给独立音乐节做一份招商提案。想保留年轻人的随意感。">'+esc(state.brief)+'</textarea>'+
  '<div class="tools">'+cmd('close','保存')+cmd('request','复制找图需求','pill dark')+'</div><p class="sub" style="margin-top:14px">在本地作品库里自由挑图。需要补充作品时，把需求发给 AI 继续收集。</p>');
 }
 function detail(i,w){
  focused=i.id;
  const p=entry(i.id,w);
- show('<div class="heading"><div><h3>'+esc(i.title)+'</h3><small>'+esc(i.task+' · '+i.kind+' · '+i.credit)+'</small></div>'+xbtn+'</div>'+
+ show('<div class="heading"><div><h3>'+esc(i.title)+'</h3><small>'+esc([...new Set([i.id,i.kind,i.credit])].join(' · '))+'</small></div>'+xbtn+'</div>'+
  '<div class="detail"><figure class="'+(i.also?'pair':'')+'">'+images(i)+'</figure><div><h2>'+esc(i.style)+'</h2><p>'+esc(reason(i,w))+'</p>'+
  '<p class="sub">可能的感受　'+esc(i.moods.join(' / '))+'</p><div class="tools sub">'+link(i.source,'查看作品')+
  (i.imageSource&&i.imageSource!==i.source?link(i.imageSource,'主图出处'):'')+(i.alsoSource?link(i.alsoSource,'对照图出处'):'')+'</div>'+

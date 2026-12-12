@@ -4,6 +4,8 @@
 
 For a local picker grouped by keyword, use Python 3.9 or later from the repository root. This template has Chinese controls. Place the UTF-8 manifest beside images suitable for the intended use. Replace the illustrative file, credit and link below with real ones. Use a separate collection ID per project and keep work IDs stable when adding images.
 
+For a cross-medium board, give each word an `inspiration` list of work IDs. A work's `task` can name a medium such as photography or architecture. Supply optional context examples separately in `order` using different IDs. A single image can carry its width divided by its height as `ratio`. The contact sheet uses the first three images plus a relevant example or the next shared image. These counts describe the layout only. Expand to see all images for the word and their individual notes.
+
 ~~~json
 {
   "collection": "reading-demo",

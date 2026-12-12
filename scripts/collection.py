@@ -44,10 +44,13 @@ def compile_page(manifest):
     tasks = named(doc['tasks'], 'name')
     words = named(doc['words'], 'name')
     items = named(doc['items'], 'id')
+    cross_medium = any(word.get('inspiration') for word in words.values())
     for row in items.values():
         for key in ('title', 'style', 'credit', 'kind', 'language', 'observation', 'source', 'file'):
             require(isinstance(row[key], str) and row[key].strip(), 'Missing ' + key)
-        require(row['task'] in tasks and row['moods'] and set(row['moods']) <= words.keys(), 'Unknown task or mood')
+        require(isinstance(row['task'], str) and row['task'].strip() and (cross_medium or row['task'] in tasks)
+                and isinstance(row['moods'], list)
+                and row['moods'] and set(row['moods']) <= words.keys(), 'Unknown medium or mood')
         if 'reasons' in row:
             reasons = row['reasons']
             require(isinstance(reasons, dict) and reasons.keys() <= set(row['moods']) and
@@ -65,8 +68,13 @@ def compile_page(manifest):
         require(isinstance(first, list) and first and len(first) == len(set(first)) and
                 set(first) <= words.keys(), 'Invalid starting moods')
     for name, word in words.items():
+        shared = word.get('inspiration', [])
+        require(isinstance(shared, list) and len(shared) == len(set(shared)) and all(
+            i in items and name in items[i]['moods'] for i in shared
+        ), 'Invalid cross-medium references for ' + name)
         for scene, ids in word.get('order', {}).items():
-            require(scene in tasks and len(ids) == len(set(ids)) and all(
+            require(scene in tasks and isinstance(ids, list) and not set(shared).intersection(ids)
+                    and len(ids) == len(set(ids)) and all(
                 i in items and items[i]['task'] == scene and name in items[i]['moods'] for i in ids
             ), 'Invalid ordering for ' + name)
     template = Path(__file__).resolve().parents[1] / 'assets' / 'collection.html'

@@ -2,7 +2,9 @@
 
 ## What to collect for one word
 
-Match the reference to a decision. A pitch opening sets the tone for an audience. A game scene can reveal scale and a path through the world. An app screen can show which action stands out. A store promotion shows presentation and offers limited evidence of interaction.
+Picture a moment when the feeling arises. For a quiet reading app, try a silhouette by the sea, daylight on timber or a line drawing. Then see whether a real interface carries the same pause. A street poster or a film title may have more to teach a presenter than a slide template.
+
+Take out the examples from the target medium. Do the images still convey the word? Add one relevant application and ask what it contributes. A jersey, festival flags and a dance-floor sketch might lead to a moving title that turns rhythm into lettering. Skip weak matches. A store promotion only shows the presentation.
 
 | Feeling | Possible sources | What to look for |
 | --- | --- | --- |
@@ -23,7 +25,7 @@ Use images you can show in the intended context. Link to a source when reuse is 
 
 ## Make the first comparison legible
 
-Look for widely separated approaches to the same assignment. If later asked to make studies, hold the brief, copy and frame steady. For a 90-minute riverside walk the number might fill half the frame, or sit quietly below an expanse of mist. For a shoe, compare printed comic dots with a chrome reflection. Lead with the images. Let each project determine its own directions and count.
+Look for distinct ways to express a shared feeling. Keep the references that resonate when trying the idea in another medium. Change the application examples as needed. If later asked to make studies, hold the brief, copy and frame steady. For a 90-minute riverside walk the number might fill half the frame, or sit quietly below an expanse of mist. For a shoe, compare printed comic dots with a chrome reflection. Lead with the images. Let each project determine its own directions and count.
 
 Hide labels and shrink the set. Grayscale can help check what still reads through scale, composition, type and texture. For a reading nook, keep the same space and vary the furniture silhouettes, light and materials. Keep only the traits the person picks. Narrow the search after a choice, then check it on fresh content. Label original studies separately from found references and keep source links.
 

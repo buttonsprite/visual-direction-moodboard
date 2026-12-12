@@ -66,6 +66,26 @@ class CollectionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.build()
 
+    def test_photograph_can_anchor_an_app_collection(self):
+        self.doc["items"].append(dict(self.work, id="film", task="电影"))
+        self.doc["words"][0]["inspiration"] = ["film"]
+        page = self.build()
+        self.assertIn('"inspiration":["film"]', page)
+        self.assertIn('"order":{"App":["a1"]}', page)
+
+    def test_bad_inspiration(self):
+        for ids in (["missing"], ["a1", "a1"], ["a1"], "a1"):
+            with self.subTest(ids=ids):
+                self.doc["words"][0]["inspiration"] = ids
+                with self.assertRaises(ValueError):
+                    self.build()
+
+    def test_legacy_unknown_task(self):
+        self.work["task"] = "电影"
+        self.doc["words"][0]["order"] = {}
+        with self.assertRaises(ValueError):
+            self.build()
+
     def test_duplicate_ids(self):
         self.doc["items"].append(dict(self.work))
         with self.assertRaises(ValueError):
